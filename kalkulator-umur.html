@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Umur — Hitung Umur dari Tanggal Lahir</title>
+<meta name="description" content="Hitung umur tahun bulan hari dari tanggal lahir, total hari hidup, dan berapa hari lagi ulang tahun berikutnya. Gratis dan lokal di browser.">
+<link rel="canonical" href="https://cekhariini.my.id/kalkulator-umur.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CekHariIni">
+<meta property="og:title" content="Kalkulator Umur — Hitung Umur dari Tanggal Lahir">
+<meta property="og:description" content="Hitung umur tahun bulan hari dari tanggal lahir, total hari hidup, dan berapa hari lagi ulang tahun berikutnya. Gratis dan lokal di browser.">
+<meta property="og:url" content="https://cekhariini.my.id/kalkulator-umur.html">
+<meta property="og:locale" content="id_ID">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b5cad">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=20261225g">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Kalkulator Umur — Hitung Umur dari Tanggal Lahir", "url": "https://cekhariini.my.id/kalkulator-umur.html", "inLanguage": "id", "description": "Hitung umur tahun bulan hari dari tanggal lahir, total hari hidup, dan berapa hari lagi ulang tahun berikutnya. Gratis dan lokal di browser."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Umur dihitung genap atau dibulatkan?", "acceptedAnswer": {"@type": "Answer", "text": "Genap. Tahun bertambah hanya setelah tanggal ulang tahun tercapai."}}, {"@type": "Question", "name": "Apakah tanggal lahir disimpan?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Perhitungan berjalan lokal di browser."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html"><span class="logo-mark">📅</span>Cek<b>HariIni</b></a>
+<nav aria-label="Menu utama"><a href="index.html">Beranda</a><a href="kurs-dolar.html">Kurs Dolar</a><a href="harga-emas.html">Harga Emas</a><a href="libur-2027.html">Libur 2027</a><a href="ump-2027.html">UMP 2027</a><a href="gaji-thr.html">Gaji & THR</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero"><h1>Kalkulator umur <span class="grad">dari tanggal lahir</span></h1><p class="lead">Pilih tanggal lahir, hasil umur genap langsung keluar.</p></section>
+<aside class="slot-iklan slot-adsterra" data-slot="kalkulator-umur.html-atas" data-adsterra="atas" aria-label="Ruang sponsor"><span class="label">Sponsor</span></aside>
+<section class="blok"><h2>Hitung umur dari tanggal lahir</h2>
+<form class="hitung" onsubmit="return false">
+<label>Tanggal lahir<input id="tanggal-lahir" type="date" value="2000-01-17"></label>
+<label>Hitung sampai tanggal<input id="tanggal-hitung" type="date"></label>
+<div class="hasil" id="hasil-umur">—</div></form>
+<p class="kecil">Tanggal hanya dihitung di browsermu dan tidak dikirim ke server.</p></section>
+<section class="blok"><h2>Umur untuk formulir dan lamaran</h2>
+<p>Formulir biasanya meminta umur genap pada tanggal pendaftaran, bukan umur yang akan dicapai tahun ini. Hasil di atas memisahkan tahun, bulan, dan hari supaya tidak salah satu tahun. Untuk berkas kerja, lanjutkan ke <a href="https://alatgratis.my.id/panduan-berkas-lamaran.html">panduan berkas lamaran</a> dan <a href="https://alatgratis.my.id/cv-ats.html">CV ATS</a>.</p>
+<p>Merencanakan acara keluarga? Cek <a href="libur-2027.html">libur nasional dan cuti bersama 2027</a> agar tanggalnya tidak bentrok hari kerja.</p></section>
+<script>
+(function(){
+var lahir=document.getElementById('tanggal-lahir'), sampai=document.getElementById('tanggal-hitung');
+sampai.value=new Date().toISOString().slice(0,10);
+function hitung(){
+ var a=new Date(lahir.value+'T00:00:00'), b=new Date(sampai.value+'T00:00:00'), out=document.getElementById('hasil-umur');
+ if(isNaN(a)||isNaN(b)||b<a){out.textContent='Pilih tanggal lahir sebelum tanggal hitung.';return}
+ var tahun=b.getFullYear()-a.getFullYear(), bulan=b.getMonth()-a.getMonth(), hari=b.getDate()-a.getDate();
+ if(hari<0){bulan--;hari+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}
+ if(bulan<0){tahun--;bulan+=12}
+ var totalHari=Math.floor((b-a)/86400000);
+ var ultah=new Date(b.getFullYear(),a.getMonth(),a.getDate());
+ if(ultah<b)ultah=new Date(b.getFullYear()+1,a.getMonth(),a.getDate());
+ var keUltah=Math.ceil((ultah-b)/86400000);
+ out.innerHTML='Umur <strong>'+tahun+' tahun '+bulan+' bulan '+hari+' hari</strong><br>Total '+totalHari.toLocaleString('id-ID')+' hari · ulang tahun berikutnya '+keUltah+' hari lagi';
+}
+[lahir,sampai].forEach(function(el){el.addEventListener('input',hitung)});
+hitung();
+})();
+</script>
+<section class="blok"><h2>Sering ditanya</h2><details><summary>Umur dihitung genap atau dibulatkan?</summary><p>Genap. Tahun bertambah hanya setelah tanggal ulang tahun tercapai.</p></details><details><summary>Apakah tanggal lahir disimpan?</summary><p>Tidak. Perhitungan berjalan lokal di browser.</p></details></section>
+<aside class="slot-iklan slot-adsterra" data-slot="kalkulator-umur.html-native" data-adsterra="native" aria-label="Ruang sponsor"><span class="label">Sponsor</span></aside>
+<aside class="slot-iklan promo-sendiri" data-slot="promo-camou-chattaja" aria-label="Iklan">
+  <span class="promo-ad">Ad</span>
+  <div class="promo-jalan" aria-hidden="true"><div class="promo-jalan-isi"><span>Sandal CAMOU</span><span>KS official 2 di Shopee</span><span>Chattaja</span><span>Chat closer</span><span>Sandal CAMOU</span><span>KS official 2 di Shopee</span><span>Chattaja</span><span>Chat closer</span></div></div>
+  <div class="promo-grid">
+    <a class="promo-kartu promo-camou" href="https://shopee.co.id/kenzostore_by_rmc" target="_blank" rel="sponsored noopener">
+      <img class="promo-logo" src="logo-ks.webp" alt="Logo KS official 2" width="52" height="52" loading="lazy">
+      <span class="promo-isi"><strong>Sandal CAMOU di KS official 2</strong><span>Koleksi dan promo sandal CAMOU original.</span><span class="promo-cta">Buka toko Shopee <i aria-hidden="true">→</i></span></span>
+    </a>
+    <a class="promo-kartu promo-chattaja" href="https://rmcindonesian.biz.id" target="_blank" rel="sponsored noopener">
+      <img class="promo-logo" src="logo-chattaja.webp" alt="Logo Chattaja" width="52" height="52" loading="lazy">
+      <span class="promo-isi"><strong>Chattaja — Chat closer</strong><span>Chat, panggilan, dan status dalam satu aplikasi.</span><span class="promo-cta">Lihat Chattaja <i aria-hidden="true">→</i></span></span>
+    </a>
+  </div>
+</aside>
+<aside class="slot-iklan slot-adsterra" data-slot="kalkulator-umur.html-bawah" data-adsterra="bawah" aria-label="Ruang sponsor"><span class="label">Sponsor</span></aside>
+</main>
+<footer class="site"><div class="wrap kaki">
+<div><strong>CekHariIni</strong><br><span class="kecil" style="color:#cfe4f7">Info harian Indonesia dari sumber resmi, dengan tanggal dan sumber di tiap halaman.</span></div>
+<div><a href="tentang.html">Tentang</a> · <a href="privasi.html">Privasi</a> · <a href="syarat.html">Syarat</a> · <a href="kontak.html">Kontak</a><br>
+<a href="https://alatgratis.my.id/">AlatGratis</a> · <a href="https://rmcindonesian.biz.id/">RMC Indonesian</a></div>
+</div></footer>
+<script src="app.js?v=20261225g" defer></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Cicilan KPR, Motor & Mobil — Simulasi Bulanan</title>
+<meta name="description" content="Hitung simulasi cicilan KPR, motor, dan mobil dari harga, DP, bunga tahunan, tenor, metode anuitas atau flat. Lihat total pembayaran dan bunga.">
+<link rel="canonical" href="https://cekhariini.my.id/kalkulator-cicilan.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CekHariIni">
+<meta property="og:title" content="Kalkulator Cicilan KPR, Motor & Mobil — Simulasi Bulanan">
+<meta property="og:description" content="Hitung simulasi cicilan KPR, motor, dan mobil dari harga, DP, bunga tahunan, tenor, metode anuitas atau flat. Lihat total pembayaran dan bunga.">
+<meta property="og:url" content="https://cekhariini.my.id/kalkulator-cicilan.html">
+<meta property="og:locale" content="id_ID">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b5cad">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=20261225g">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Kalkulator Cicilan KPR, Motor & Mobil — Simulasi Bulanan", "url": "https://cekhariini.my.id/kalkulator-cicilan.html", "inLanguage": "id", "description": "Hitung simulasi cicilan KPR, motor, dan mobil dari harga, DP, bunga tahunan, tenor, metode anuitas atau flat. Lihat total pembayaran dan bunga."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bunga flat dan anuitas bedanya apa?", "acceptedAnswer": {"@type": "Answer", "text": "Flat menghitung bunga dari pokok awal selama tenor. Anuitas menghitung bunga dari sisa pokok, jadi porsi bunga menurun. Persen yang sama belum tentu totalnya sama."}}, {"@type": "Question", "name": "Apakah hasil ini persis dari bank?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Ini estimasi pokok dan bunga saja, belum termasuk asuransi, provisi, administrasi, dan perubahan suku bunga."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html"><span class="logo-mark">📅</span>Cek<b>HariIni</b></a>
+<nav aria-label="Menu utama"><a href="index.html">Beranda</a><a href="kurs-dolar.html">Kurs Dolar</a><a href="harga-emas.html">Harga Emas</a><a href="libur-2027.html">Libur 2027</a><a href="ump-2027.html">UMP 2027</a><a href="gaji-thr.html">Gaji & THR</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero"><h1>Kalkulator cicilan <span class="grad">KPR & kendaraan</span></h1><p class="lead">Simulasi cepat di browser. Data tidak dikirim atau disimpan.</p></section>
+<aside class="slot-iklan slot-adsterra" data-slot="kalkulator-cicilan.html-atas" data-adsterra="atas" aria-label="Ruang sponsor"><span class="label">Sponsor</span></aside>
+<section class="blok"><h2>Simulasi cicilan bulanan</h2>
+<form class="hitung" onsubmit="return false">
+<label>Harga barang / rumah (Rp)<input id="harga-cicilan" inputmode="numeric" value="300000000"></label>
+<label>Uang muka / DP (Rp)<input id="dp-cicilan" inputmode="numeric" value="60000000"></label>
+<label>Bunga per tahun (%)<input id="bunga-cicilan" inputmode="decimal" value="8"></label>
+<label>Tenor (bulan)<input id="tenor-cicilan" inputmode="numeric" value="180"></label>
+<label>Metode bunga<select id="metode-cicilan"><option value="anuitas">Anuitas / efektif (KPR bank)</option><option value="flat">Flat (sering untuk motor/kendaraan)</option></select></label>
+<div class="hasil" id="hasil-cicilan">—</div></form>
+<p class="kecil">Estimasi belum termasuk asuransi, provisi, administrasi, denda, dan perubahan suku bunga. Minta rincian total pembayaran dari bank/leasing sebelum tanda tangan.</p></section>
+<section class="blok"><h2>Cara membaca hasil</h2>
+<p>Pada bunga anuitas, cicilan tetap tetapi porsi bunga besar di awal lalu menurun. Pada bunga flat, bunga dihitung dari pokok awal selama tenor sehingga total bunga biasanya lebih besar untuk persen yang sama. Bandingkan <strong>total yang dibayar</strong>, bukan hanya cicilan per bulan.</p>
+<p>Sebelum mengambil kredit, cek kemampuan dari <a href="gaji-thr.html">gaji bersih</a> dan jangan sampai cicilan menghabiskan kebutuhan pokok. Untuk kebutuhan usaha, buat <a href="https://alatgratis.my.id/invoice-kwitansi.html">invoice dan kwitansi</a> yang rapi.</p></section>
+<script>
+(function(){
+function angka(id){return Number(String(document.getElementById(id).value).replace(/[^0-9.]/g,''))||0}
+function rp(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')}
+function hitung(){
+ var pokok=Math.max(0,angka('harga-cicilan')-angka('dp-cicilan'));
+ var bunga=angka('bunga-cicilan')/100, tenor=Math.max(1,Math.round(angka('tenor-cicilan')));
+ var metode=document.getElementById('metode-cicilan').value, cicilan;
+ if(metode==='flat'){cicilan=(pokok+pokok*bunga*tenor/12)/tenor}
+ else{var r=bunga/12;cicilan=r===0?pokok/tenor:pokok*r/(1-Math.pow(1+r,-tenor))}
+ var total=cicilan*tenor;
+ document.getElementById('hasil-cicilan').innerHTML='Pokok kredit '+rp(pokok)+'<br>Cicilan ± <strong>'+rp(cicilan)+'/bulan</strong><br>Total dibayar ± '+rp(total)+' · bunga ± '+rp(total-pokok);
+}
+['harga-cicilan','dp-cicilan','bunga-cicilan','tenor-cicilan','metode-cicilan'].forEach(function(id){document.getElementById(id).addEventListener('input',hitung)});
+hitung();
+})();
+</script>
+<section class="blok"><h2>Sering ditanya</h2><details><summary>Bunga flat dan anuitas bedanya apa?</summary><p>Flat menghitung bunga dari pokok awal selama tenor. Anuitas menghitung bunga dari sisa pokok, jadi porsi bunga menurun. Persen yang sama belum tentu totalnya sama.</p></details><details><summary>Apakah hasil ini persis dari bank?</summary><p>Tidak. Ini estimasi pokok dan bunga saja, belum termasuk asuransi, provisi, administrasi, dan perubahan suku bunga.</p></details></section>
+<aside class="slot-iklan slot-adsterra" data-slot="kalkulator-cicilan.html-native" data-adsterra="native" aria-label="Ruang sponsor"><span class="label">Sponsor</span></aside>
+<aside class="slot-iklan promo-sendiri" data-slot="promo-camou-chattaja" aria-label="Iklan">
+  <span class="promo-ad">Ad</span>
+  <div class="promo-jalan" aria-hidden="true"><div class="promo-jalan-isi"><span>Sandal CAMOU</span><span>KS official 2 di Shopee</span><span>Chattaja</span><span>Chat closer</span><span>Sandal CAMOU</span><span>KS official 2 di Shopee</span><span>Chattaja</span><span>Chat closer</span></div></div>
+  <div class="promo-grid">
+    <a class="promo-kartu promo-camou" href="https://shopee.co.id/kenzostore_by_rmc" target="_blank" rel="sponsored noopener">
+      <img class="promo-logo" src="logo-ks.webp" alt="Logo KS official 2" width="52" height="52" loading="lazy">
+      <span class="promo-isi"><strong>Sandal CAMOU di KS official 2</strong><span>Koleksi dan promo sandal CAMOU original.</span><span class="promo-cta">Buka toko Shopee <i aria-hidden="true">→</i></span></span>
+    </a>
+    <a class="promo-kartu promo-chattaja" href="https://rmcindonesian.biz.id" target="_blank" rel="sponsored noopener">
+      <img class="promo-logo" src="logo-chattaja.webp" alt="Logo Chattaja" width="52" height="52" loading="lazy">
+      <span class="promo-isi"><strong>Chattaja — Chat closer</strong><span>Chat, panggilan, dan status dalam satu aplikasi.</span><span class="promo-cta">Lihat Chattaja <i aria-hidden="true">→</i></span></span>
+    </a>
+  </div>
+</aside>
+<aside class="slot-iklan slot-adsterra" data-slot="kalkulator-cicilan.html-bawah" data-adsterra="bawah" aria-label="Ruang sponsor"><span class="label">Sponsor</span></aside>
+</main>
+<footer class="site"><div class="wrap kaki">
+<div><strong>CekHariIni</strong><br><span class="kecil" style="color:#cfe4f7">Info harian Indonesia dari sumber resmi, dengan tanggal dan sumber di tiap halaman.</span></div>
+<div><a href="tentang.html">Tentang</a> · <a href="privasi.html">Privasi</a> · <a href="syarat.html">Syarat</a> · <a href="kontak.html">Kontak</a><br>
+<a href="https://alatgratis.my.id/">AlatGratis</a> · <a href="https://rmcindonesian.biz.id/">RMC Indonesian</a></div>
+</div></footer>
+<script src="app.js?v=20261225g" defer></script>
+</body>
+</html>
