@@ -89,3 +89,62 @@ document.addEventListener("DOMContentLoaded",()=>{
    });
   hitungThr(); hitungGaji();
 });
+
+/* ---------- iklan Adcash In-Page Push (zone 12596158) ----------
+   Lapisan melayang ditunda 8 detik supaya tidak menutupi angka/tombol
+   saat halaman baru dibuka. Banner Adcash (zone 12596150) terpasang
+   langsung di slot Sponsor tiap halaman isi. Tanpa popunder/autotag. */
+function muatAdcashInPagePush(){
+  const jalan = () => {
+    if(window.aclib) aclib.runInPagePush({zoneId: '12596158', refreshRate: 30, maxAds: 2});
+  };
+  if(window.aclib){ jalan(); return; }
+  const s = document.createElement('script');
+  s.src = 'https://acscdn.com/script/aclib.js'; s.async = true;
+  s.onload = jalan;
+  document.head.appendChild(s);
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  setTimeout(muatAdcashInPagePush, 8000);
+});
+
+/* ---------- iklan Adsterra (banner/native bersih, src bauval.org) ----------
+   Atas: 728x90 desktop / 320x50 HP. Native + 300x250 di bawah isi.
+   Tiap unit di iframe srcdoc sendiri supaya atOptions tidak bentrok antar
+   banner dan tidak menutupi angka/tombol. Label Sponsor tertulis di HTML.
+   Tanpa popunder/direct link. Adcash banner + in-page push tetap jalan. */
+const ADSTERRA = {
+  native: '3cd678e141ea2770a0d0eda10d617d29',
+  banner300: 'aea8d79f935f55967290c597a0c0b5eb',
+  banner320: 'd79b427369049110ad517cf3e67b95fa',
+  banner728: '0fd8ceceee23462caef6c4f5ec048e01'
+};
+function bingkaiAdsterra(jenis){
+  let lebar, tinggi, isi;
+  if(jenis === 'native'){
+    lebar = Math.min(728, document.documentElement.clientWidth - 56);
+    tinggi = 280;
+    isi = '<script async="async" data-cfasync="false" src="https://bauval.org/' + ADSTERRA.native + '/invoke.js"><\/script>' +
+      '<div id="container-' + ADSTERRA.native + '"></div>';
+  } else {
+    const desktop = jenis === 'atas' && window.innerWidth >= 760;
+    const key = jenis === 'atas' ? (desktop ? ADSTERRA.banner728 : ADSTERRA.banner320) : ADSTERRA.banner300;
+    lebar = jenis === 'atas' ? (desktop ? 728 : 320) : 300;
+    tinggi = jenis === 'atas' ? (desktop ? 90 : 50) : 250;
+    isi = '<script>atOptions={\'key\':\'' + key + '\',\'format\':\'iframe\',\'height\':' + tinggi +
+      ',\'width\':' + lebar + ',\'params\':{}};<\/script>' +
+      '<script src="https://bauval.org/' + key + '/invoke.js"><\/script>';
+  }
+  const frame = document.createElement('iframe');
+  frame.title = 'Iklan sponsor';
+  frame.loading = 'lazy';
+  frame.width = lebar; frame.height = tinggi;
+  frame.style.cssText = 'display:block;margin:8px auto 0;border:0;max-width:100%;overflow:hidden;background:transparent';
+  frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;text-align:center}</style></head><body>' + isi + '</body></html>';
+  return frame;
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  document.querySelectorAll('.slot-adsterra[data-adsterra]').forEach(el=>{
+    try{ el.appendChild(bingkaiAdsterra(el.dataset.adsterra)); }catch(e){/* slot label Sponsor tetap tampil */}
+  });
+});

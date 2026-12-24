@@ -56,3 +56,8 @@ footer.site{background:var(--biru-tua);color:#cfe4f7;margin-top:40px;padding:26p
 @keyframes promoPanah{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 @media(max-width:640px){.promo-grid{grid-template-columns:1fr}.promo-kartu{padding:14px}}
 @media(prefers-reduced-motion:reduce){.slot-iklan.promo-sendiri,.promo-jalan-isi,.promo-kartu::after,.promo-logo,.promo-cta i{animation:none}}
+.slot-adcash{overflow:hidden}
+.adcash-banner{display:flex;align-items:center;justify-content:center;max-width:100%;min-height:60px}
+.adcash-banner iframe,.adcash-banner img{max-width:100%}
+.slot-adsterra{overflow:hidden}
+.slot-adsterra iframe{max-width:100%}
