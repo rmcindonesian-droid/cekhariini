@@ -30,3 +30,29 @@ details{background:#fff;border:1px solid var(--garis);border-radius:12px;padding
 footer.site{background:var(--biru-tua);color:#cfe4f7;margin-top:40px;padding:26px 0 34px}footer a{color:#fff}
 .kaki{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 @media(max-width:640px){nav{margin-left:0}nav a{padding:6px 8px;font-size:.88rem}.hero{padding-top:22px}th,td{padding:8px}}
+
+/* Promo animasi CAMOU + Chattaja (sama AlatGratis, warna CekHariIni) */
+.slot-iklan.promo-sendiri{position:relative;text-align:left;padding:16px;border-style:solid;border-color:#bcd8f5;background:linear-gradient(120deg,#eaf3fd,#fff4e8,#e8f8f2,#eaf3fd);background-size:240% 240%;animation:promoGeser 9s ease-in-out infinite;overflow:hidden}
+@keyframes promoGeser{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.promo-ad{position:absolute;top:8px;right:8px;z-index:2;font-size:.68rem;font-weight:800;line-height:1;color:#5b4a00;background:#ffe45c;border-radius:4px;padding:3px 6px}
+.promo-jalan{overflow:hidden;margin:4px -16px 14px;padding:7px 0;background:rgba(7,61,115,.94);color:#fff;font-weight:800;font-size:.9rem;white-space:nowrap}
+.promo-jalan-isi{display:flex;gap:34px;width:max-content;padding-right:34px;animation:promoJalan 18s linear infinite}
+.promo-jalan-isi span{display:inline-flex;align-items:center;gap:6px}
+@keyframes promoJalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.promo-kartu{position:relative;overflow:hidden;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--garis);border-radius:16px;padding:16px;color:var(--teks);text-decoration:none;box-shadow:0 8px 22px rgba(7,61,115,.09);transition:transform .18s ease,box-shadow .18s ease}
+.promo-kartu:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(7,61,115,.16)}
+.promo-kartu::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:promoKilau 4.6s ease-in-out infinite;pointer-events:none}
+.promo-chattaja::after{animation-delay:2.3s}
+@keyframes promoKilau{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@keyframes promoBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+.promo-logo{flex:0 0 52px;width:52px;height:52px;border-radius:14px;object-fit:cover;box-shadow:0 4px 12px rgba(7,61,115,.18);animation:promoBob 2.8s ease-in-out infinite}
+.promo-chattaja .promo-logo{animation-delay:1.4s}
+.promo-isi{display:grid;gap:3px;min-width:0}
+.promo-sendiri .promo-isi strong{margin:0;font-size:1.02rem;color:var(--teks)}
+.promo-isi>span{color:var(--redup);font-size:.93rem}
+.promo-cta{font-weight:800;color:var(--biru)}
+.promo-cta i{display:inline-block;font-style:normal;animation:promoPanah 1.6s ease-in-out infinite}
+@keyframes promoPanah{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media(max-width:640px){.promo-grid{grid-template-columns:1fr}.promo-kartu{padding:14px}}
+@media(prefers-reduced-motion:reduce){.slot-iklan.promo-sendiri,.promo-jalan-isi,.promo-kartu::after,.promo-logo,.promo-cta i{animation:none}}
