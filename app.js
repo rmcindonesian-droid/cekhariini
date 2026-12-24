@@ -116,15 +116,15 @@ document.addEventListener("DOMContentLoaded",()=>{
 const ADSTERRA = {
   native: '3cd678e141ea2770a0d0eda10d617d29',
   banner300: 'aea8d79f935f55967290c597a0c0b5eb',
-  banner320: 'd79b427369049110ad517cf3e67b95fa',
-  banner728: '0fd8ceceee23462caef6c4f5ec048e01'
+  banner728: 'd79b427369049110ad517cf3e67b95fa',
+  banner320: '0fd8ceceee23462caef6c4f5ec048e01'
 };
 function bingkaiAdsterra(jenis){
   let lebar, tinggi, isi;
   if(jenis === 'native'){
     lebar = Math.min(728, document.documentElement.clientWidth - 56);
     tinggi = 280;
-    isi = '<script async="async" data-cfasync="false" src="https://bauval.org/' + ADSTERRA.native + '/invoke.js"><\/script>' +
+    isi = '<script async="async" data-cfasync="false" src="https://bauval.org/21/' + ADSTERRA.native + '"><\/script>' +
       '<div id="container-' + ADSTERRA.native + '"></div>';
   } else {
     const desktop = jenis === 'atas' && window.innerWidth >= 760;
@@ -133,12 +133,11 @@ function bingkaiAdsterra(jenis){
     tinggi = jenis === 'atas' ? (desktop ? 90 : 50) : 250;
     isi = '<script>atOptions={\'key\':\'' + key + '\',\'format\':\'iframe\',\'height\':' + tinggi +
       ',\'width\':' + lebar + ',\'params\':{}};<\/script>' +
-      '<script src="https://bauval.org/' + key + '/invoke.js"><\/script>';
+      '<script src="https://bauval.org/22/' + key + '"><\/script>';
   }
   const frame = document.createElement('iframe');
   frame.title = 'Iklan sponsor';
-  frame.loading = 'lazy';
-  frame.width = lebar; frame.height = tinggi;
+    frame.width = lebar; frame.height = tinggi;
   frame.style.cssText = 'display:block;margin:8px auto 0;border:0;max-width:100%;overflow:hidden;background:transparent';
   frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;text-align:center}</style></head><body>' + isi + '</body></html>';
   return frame;
@@ -172,4 +171,35 @@ function muatMonetag(){
 }
 document.addEventListener("DOMContentLoaded",()=>{
   setTimeout(muatMonetag, 20000);
+});
+
+
+/* Slot kosong jangan jadi kotak raksasa: cek isi nyata berkala, collapse
+   bila jaringan belum mengisi, buka lagi otomatis bila iklan datang. */
+function slotTerisi(el){
+  const kandidat = el.querySelectorAll('iframe,img,ins,object,embed');
+  for(const n of kandidat){
+    const r=n.getBoundingClientRect();
+    if(n.tagName==='IFRAME' && n.srcdoc){
+      try{
+        const d=n.contentDocument;
+        const isi=d && d.body && d.body.querySelector('iframe,img,a,ins,div[id^="container-"] > *,div > *');
+        const tinggiIsi=d && d.body ? Math.max(d.body.scrollHeight||0,d.documentElement.scrollHeight||0) : 0;
+        if(isi && tinggiIsi>20) return true;
+        continue;
+      }catch(e){}
+    }
+    if(r.width>40 && r.height>20) return true;
+  }
+  return false;
+}
+function rapikanSlotKosong(){
+  document.querySelectorAll('.slot-iklan:not(.promo-sendiri)').forEach(el=>{
+    const terisi=slotTerisi(el); el.classList.toggle('slot-kosong', !terisi); el.classList.toggle('slot-menunggu', !terisi);
+  });
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  [2500,5000,9000,15000].forEach(ms=>setTimeout(rapikanSlotKosong,ms));
+  const obs=new MutationObserver(()=>setTimeout(rapikanSlotKosong,300));
+  document.querySelectorAll('.slot-iklan:not(.promo-sendiri)').forEach(el=>{el.classList.add('slot-menunggu');obs.observe(el,{childList:true,subtree:true,attributes:true});}); if(false) document.querySelectorAll('.slot-iklan:not(.promo-sendiri)').forEach(el=>obs.observe(el,{childList:true,subtree:true,attributes:true}));
 });
