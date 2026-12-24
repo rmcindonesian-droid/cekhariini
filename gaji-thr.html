@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Gaji Bersih & THR Proporsional</title>
+<meta name="description" content="Hitung estimasi gaji bersih setelah potongan BPJS pekerja dan PPh 21, serta THR proporsional sesuai masa kerja menurut Permenaker 6/2016.">
+<link rel="canonical" href="https://cekhariini.my.id/gaji-thr.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CekHariIni">
+<meta property="og:title" content="Kalkulator Gaji Bersih & THR Proporsional">
+<meta property="og:description" content="Hitung estimasi gaji bersih setelah potongan BPJS pekerja dan PPh 21, serta THR proporsional sesuai masa kerja menurut Permenaker 6/2016.">
+<meta property="og:url" content="https://cekhariini.my.id/gaji-thr.html">
+<meta property="og:locale" content="id_ID">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b5cad">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "WebPage", "name": "Kalkulator Gaji Bersih & THR Proporsional", "url": "https://cekhariini.my.id/gaji-thr.html", "inLanguage": "id", "description": "Hitung estimasi gaji bersih setelah potongan BPJS pekerja dan PPh 21, serta THR proporsional sesuai masa kerja menurut Permenaker 6/2016."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bagaimana menghitung THR proporsional?", "acceptedAnswer": {"@type": "Answer", "text": "Masa kerja di bawah 12 bulan: masa kerja dibagi 12 dikali upah sebulan, sesuai Permenaker No. 6 Tahun 2016."}}, {"@type": "Question", "name": "Potongan BPJS dari gaji pekerja berapa?", "acceptedAnswer": {"@type": "Answer", "text": "Umumnya 4%: Kesehatan 1%, JHT 2%, Jaminan Pensiun 1%, dengan batas atas upah iuran."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html"><span class="logo-mark">📅</span>Cek<b>HariIni</b></a>
+<nav aria-label="Menu utama"><a href="index.html">Beranda</a><a href="kurs-dolar.html">Kurs Dolar</a><a href="harga-emas.html">Harga Emas</a><a href="libur-2027.html">Libur 2027</a><a href="ump-2027.html">UMP 2027</a><a href="gaji-thr.html" class=aktif>Gaji & THR</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero"><h1>Kalkulator gaji bersih <span class="grad">& THR</span></h1>
+<p class="lead">Estimasi cepat, dihitung lokal di browsermu. Tidak ada data gaji yang dikirim atau disimpan.</p></section>
+<section class="blok"><h2>Gaji bersih</h2>
+<form class="hitung" onsubmit="return false">
+<label>Gaji pokok (Rp)<input id="gaji-pokok" inputmode="numeric" value="6136941"></label>
+<label>Tunjangan tetap (Rp)<input id="tunj-tetap" inputmode="numeric" value="0"></label>
+<label>Tunjangan tidak tetap / lembur (Rp)<input id="tunj-tidak" inputmode="numeric" value="0"></label>
+<label>PPh 21 bulan ini (Rp, dari slip gaji bila ada)<input id="pph21" inputmode="numeric" value="0"></label>
+<div class="hasil" id="hasil-gaji">—</div></form>
+<p class="kecil">Potongan pekerja yang dihitung: BPJS Kesehatan 1% (batas atas upah Rp12 juta),
+JHT 2%, Jaminan Pensiun 1% (batas atas upah mengikuti ketentuan tahun berjalan).
+PPh 21 memakai tarif efektif rata-rata (TER) sesuai status PTKP dan bruto; masukkan angka dari slip gajimu untuk hasil persis.</p></section>
+<aside class="slot-iklan" data-slot="gaji-tengah" aria-label="Ruang sponsor">
+  <span class="label">Sponsor</span>
+  <strong>Ruang iklan tersedia</strong>
+  <p>Iklan berlabel, tidak menutupi angka dan tombol.</p>
+</aside>
+<section class="blok"><h2>THR proporsional</h2>
+<form class="hitung" onsubmit="return false">
+<label>Upah sebulan = gaji pokok + tunjangan tetap (Rp)<input id="upah-thr" inputmode="numeric" value="5000000"></label>
+<label>Masa kerja (bulan)<input id="bulan-thr" inputmode="numeric" value="7"></label>
+<div class="hasil" id="hasil-thr">—</div></form>
+<p>Menurut Permenaker No. 6 Tahun 2016, pekerja dengan masa kerja 12 bulan atau lebih menerima THR sebesar
+1 bulan upah. Masa kerja 1 sampai di bawah 12 bulan dihitung proporsional: masa kerja/12 × upah sebulan.
+THR wajib dibayar paling lambat 7 hari sebelum hari raya.</p></section>
+<section class="blok"><h2>Sering ditanya</h2>
+<details><summary>THR masa kerja 7 bulan berapa?</summary><p>7/12 × upah sebulan. Contoh upah Rp5.000.000 menjadi sekitar Rp2.916.667.</p></details>
+<details><summary>Potongan BPJS pekerja berapa persen?</summary><p>Umumnya 4%: BPJS Kesehatan 1%, JHT 2%, dan Jaminan Pensiun 1% dari upah, dengan batas atas tertentu.</p></details>
+</section>
+</main>
+<footer class="site"><div class="wrap kaki">
+<div><strong>CekHariIni</strong><br><span class="kecil" style="color:#cfe4f7">Info harian Indonesia dari sumber resmi, dengan tanggal dan sumber di tiap halaman.</span></div>
+<div><a href="tentang.html">Tentang</a> · <a href="privasi.html">Privasi</a> · <a href="syarat.html">Syarat</a> · <a href="kontak.html">Kontak</a><br>
+<a href="https://alatgratis.my.id/">AlatGratis</a> · <a href="https://rmcindonesian.biz.id/">RMC Indonesian</a></div>
+</div></footer>
+<script src="app.js" defer></script>
+</body>
+</html>

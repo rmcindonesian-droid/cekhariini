@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cekhariini.my.id/sitemap.xml

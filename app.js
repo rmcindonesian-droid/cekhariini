@@ -1,0 +1,91 @@
+"use strict";
+const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const tglID = iso => { const [y,m,d] = iso.split("-").map(Number); return d + " " + BULAN[m-1] + " " + y; };
+let DATA = null;
+
+async function muatData(){
+  try{
+    const r = await fetch("data.json", {cache:"no-cache"});
+    if(!r.ok) return;
+    DATA = await r.json();
+    document.querySelectorAll("[data-kurs]").forEach(e=>e.textContent = rp(DATA.kurs.usd_idr));
+    document.querySelectorAll("[data-kurs-tanggal]").forEach(e=>e.textContent = tglID(DATA.kurs.tanggal));
+    document.querySelectorAll("[data-emas]").forEach(e=>e.textContent = rp(DATA.emas.per_gram));
+    document.querySelectorAll("[data-buyback]").forEach(e=>e.textContent = rp(DATA.emas.buyback_per_gram));
+    document.querySelectorAll("[data-emas-tanggal]").forEach(e=>e.textContent = tglID(DATA.emas.tanggal));
+    const selisih = DATA.emas.per_gram - DATA.emas.buyback_per_gram;
+    document.querySelectorAll("[data-spread]").forEach(e=>e.textContent = rp(selisih));
+    hitungKurs(); hitungEmas();
+  }catch(e){/* angka statis di HTML tetap tampil */}
+}
+function angkaInput(id){ const e=document.getElementById(id); if(!e) return 0; return parseFloat(String(e.value).replace(/\./g,"").replace(",","."))||0; }
+function hitungKurs(){
+  const out=document.getElementById("hasil-kurs"); if(!out||!DATA) return;
+  const arah=document.getElementById("arah-kurs").value, jml=angkaInput("jumlah-kurs");
+  out.textContent = arah==="usd-idr" ? rp(jml*DATA.kurs.usd_idr)
+    : "US$" + (jml/DATA.kurs.usd_idr).toLocaleString("en-US",{maximumFractionDigits:2});
+}
+function hitungEmas(){
+  const out=document.getElementById("hasil-emas"); if(!out||!DATA) return;
+  const gram=angkaInput("gram-emas");
+  out.innerHTML = "Nilai jual acuan: <strong>"+rp(gram*DATA.emas.per_gram)+"</strong><br>"+
+    "Nilai buyback acuan: <strong>"+rp(gram*DATA.emas.buyback_per_gram)+"</strong>"+
+    "<br><span class='kecil'>Belum termasuk pajak dan biaya gerai.</span>";
+}
+function hitungThr(){
+  const out=document.getElementById("hasil-thr"); if(!out) return;
+  const upah=angkaInput("upah-thr"), bulan=Math.min(12,Math.max(0,angkaInput("bulan-thr")));
+  const thr = bulan>=12 ? upah : upah*bulan/12;
+  out.innerHTML = "<span class='angka'>"+rp(thr)+"</span><br><span class='kecil'>"+
+    (bulan>=12 ? "Masa kerja 12 bulan atau lebih: THR sebesar 1 bulan upah."
+               : "Masa kerja "+bulan+" bulan: dihitung proporsional "+bulan+"/12 × upah sebulan.")+
+    " Estimasi sesuai Permenaker No. 6 Tahun 2016; upah sebulan = gaji pokok + tunjangan tetap.</span>";
+}
+function hitungGaji(){
+  const out=document.getElementById("hasil-gaji"); if(!out) return;
+  const pokok=angkaInput("gaji-pokok"), tetap=angkaInput("tunj-tetap"), tidakTetap=angkaInput("tunj-tidak"), pph=angkaInput("pph21");
+  const dasarBpjs = pokok+tetap;
+  const kes = Math.min(dasarBpjs,12000000)*0.01;
+  const jht = dasarBpjs*0.02;
+  const jp  = Math.min(dasarBpjs,10547400)*0.01;
+  const bruto = pokok+tetap+tidakTetap;
+  const bersih = bruto-kes-jht-jp-pph;
+  out.innerHTML = "<span class='angka'>"+rp(bersih)+"</span>"+
+    "<br><span class='kecil'>Bruto "+rp(bruto)+" − BPJS Kesehatan pekerja 1% "+rp(kes)+
+    " − JHT 2% "+rp(jht)+" − Jaminan Pensiun 1% "+rp(jp)+" − PPh 21 "+rp(pph)+
+    ". Estimasi; batas atas upah iuran dan aturan perusahaan dapat berbeda.</span>";
+}
+function saringUmp(){
+  const q=(document.getElementById("cari-ump")||{}).value||"";
+  document.querySelectorAll("#tabel-ump tbody tr").forEach(tr=>{
+    tr.style.display = tr.textContent.toLowerCase().includes(q.toLowerCase()) ? "" : "none";
+  });
+}
+function hitungMundurLibur(){
+  const el=document.getElementById("libur-berikutnya"); if(!el) return;
+  const daftar=[["2027-01-01","Tahun Baru 2027"],["2027-01-05","Isra Mikraj"],["2027-02-05","Cuti bersama Imlek"],["2027-02-06","Tahun Baru Imlek"],["2027-03-08","Hari Suci Nyepi"],["2027-03-10","Idulfitri 1448 H"],["2027-03-26","Wafat Yesus Kristus"],["2027-03-28","Paskah"],["2027-05-01","Hari Buruh"],["2027-05-06","Kenaikan Yesus Kristus"],["2027-05-17","Iduladha 1448 H"],["2027-05-20","Waisak"],["2027-06-01","Hari Lahir Pancasila"],["2027-06-06","Tahun Baru Islam"],["2027-08-15","Maulid Nabi Muhammad SAW"],["2027-08-17","Hari Kemerdekaan RI"],["2027-12-24","Cuti bersama Natal"],["2027-12-25","Natal"],["2027-12-26","Isra Mikraj 1449 H"]];
+  const kini=new Date(); kini.setHours(0,0,0,0);
+  for(const [iso,nama] of daftar){
+    const [y,m,d]=iso.split("-").map(Number);
+    const t=new Date(y,m-1,d);
+    if(t>=kini){
+      const hari=Math.round((t-kini)/86400000);
+      el.innerHTML="<strong>"+nama+"</strong> — "+tglID(iso)+
+        (hari===0?" (hari ini)":hari===1?" (besok)":" ("+hari+" hari lagi)");
+      return;
+    }
+  }
+  el.textContent="Daftar libur tahun berikutnya belum terbit.";
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  muatData(); hitungMundurLibur();
+  [["jumlah-kurs","input",hitungKurs],["arah-kurs","change",hitungKurs],
+   ["gram-emas","input",hitungEmas],["upah-thr","input",hitungThr],["bulan-thr","input",hitungThr],
+   ["gaji-pokok","input",hitungGaji],["tunj-tetap","input",hitungGaji],
+   ["tunj-tidak","input",hitungGaji],["pph21","input",hitungGaji],
+   ["cari-ump","input",saringUmp]].forEach(([id,ev,fn])=>{
+     const e=document.getElementById(id); if(e) e.addEventListener(ev,fn);
+   });
+  hitungThr(); hitungGaji();
+});
