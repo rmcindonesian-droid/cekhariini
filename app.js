@@ -16,6 +16,16 @@ async function muatData(){
     document.querySelectorAll("[data-emas-tanggal]").forEach(e=>e.textContent = tglID(DATA.emas.tanggal));
     const selisih = DATA.emas.per_gram - DATA.emas.buyback_per_gram;
     document.querySelectorAll("[data-spread]").forEach(e=>e.textContent = rp(selisih));
+    document.querySelectorAll("tbody[data-pecahan]").forEach(tb=>{
+      const kolom = Number(tb.dataset.pecahan)||2;
+      if(!Array.isArray(DATA.emas.pecahan)||!DATA.emas.pecahan.length) return;
+      tb.innerHTML = DATA.emas.pecahan.map(p=>{
+        const gram = String(p.gram).replace(".",",");
+        let sel = "<td>"+gram+" gram</td><td class='kanan'>"+rp(p.harga)+"</td>";
+        if(kolom>=4) sel += "<td class='kanan'>"+rp(p.harga/p.gram)+"</td><td class='kanan'>"+rp(DATA.emas.buyback_per_gram*p.gram)+"</td>";
+        return "<tr>"+sel+"</tr>";
+      }).join("");
+    });
     hitungKurs(); hitungEmas();
   }catch(e){/* angka statis di HTML tetap tampil */}
 }
