@@ -69,8 +69,13 @@ def kurs_jisdor() -> tuple[float, str] | None:
     return None
 
 
-def parse_emas(html: str):
-    """Parse harga 1 gram, buyback, dan tabel pecahan dari HTML Logam Mulia."""
+def harga_emas() -> tuple[float, float | None] | None:
+    """Harga 1 gram + buyback dari halaman resmi Logam Mulia."""
+    try:
+        html = ambil("https://www.logammulia.com/id/harga-emas-hari-ini")
+    except Exception as e:  # noqa: BLE001
+        print(f"Logam Mulia gagal: {e}", file=sys.stderr)
+        return None
     bersih = re.sub(r"<[^>]+>", " ", html)
     bersih = re.sub(r"\s+", " ", bersih)
     per_gram = None
@@ -88,32 +93,7 @@ def parse_emas(html: str):
     if per_gram is None:
         print("harga emas 1 gram tidak ketemu di halaman Logam Mulia", file=sys.stderr)
         return None
-    # Tabel pecahan: cari pola "<berat> gr ... Rp<harga>" untuk berat baku.
-    pecahan = []
-    for gram in (0.5, 1, 2, 3, 5, 10, 25, 50, 100, 500, 1000):
-        label = str(gram).replace(".", ",").removesuffix(",0")
-        m = re.search(rf"(?<![\d.,]){re.escape(label)}\s*gr(?:am)?\b[^0-9]{{0,60}}?Rp?\s*([\d]{{1,3}}(?:\.[\d]{{3}})+)", bersih, re.I)
-        if not m:
-            continue
-        harga = angka_id(m.group(1))
-        # Sanity: setara per gram harus dekat harga 1 gram (pecahan besar lebih murah).
-        if 0.7 * per_gram <= harga / gram <= 1.5 * per_gram:
-            pecahan.append({"gram": gram, "harga": int(harga)})
-    # Hanya percaya tabel bila cukup lengkap dan 1 gram cocok dengan per_gram.
-    satu = [x for x in pecahan if x["gram"] == 1]
-    if len(pecahan) < 4 or not satu or abs(satu[0]["harga"] - per_gram) > 0.02 * per_gram:
-        pecahan = []
-    return per_gram, buyback, pecahan
-
-
-def harga_emas():
-    """Harga 1 gram + buyback + pecahan dari halaman resmi Logam Mulia."""
-    try:
-        html = ambil("https://www.logammulia.com/id/harga-emas-hari-ini")
-    except Exception as e:  # noqa: BLE001
-        print(f"Logam Mulia gagal: {e}", file=sys.stderr)
-        return None
-    return parse_emas(html)
+    return per_gram, buyback
 
 
 def main() -> int:
@@ -135,7 +115,7 @@ def main() -> int:
 
     hasil_emas = harga_emas()
     if hasil_emas:
-        per_gram, buyback, pecahan = hasil_emas
+        per_gram, buyback = hasil_emas
         if int(per_gram) != data["emas"]["per_gram"]:
             data["emas"]["sebelumnya_per_gram"] = data["emas"]["per_gram"]
             data["emas"]["per_gram"] = int(per_gram)
@@ -145,11 +125,6 @@ def main() -> int:
         if buyback and int(buyback) != data["emas"]["buyback_per_gram"]:
             data["emas"]["buyback_per_gram"] = int(buyback)
             berubah = True
-        if pecahan and pecahan != data["emas"].get("pecahan"):
-            data["emas"]["pecahan"] = pecahan
-            data["emas"]["tanggal"] = hari_ini
-            berubah = True
-            print(f"pecahan emas diperbarui: {len(pecahan)} pecahan")
     else:
         print("emas: sumber resmi tidak terambil, data lama dipertahankan")
 
