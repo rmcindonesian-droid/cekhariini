@@ -1,0 +1,38 @@
+name: Update harian kurs & emas
+
+# Emas Logam Mulia terbit pagi, JISDOR Bank Indonesia terbit ~15.15 WIB.
+# Dua kali jalan hari kerja: 08.30 WIB (01.30 UTC) dan 16.30 WIB (09.30 UTC).
+on:
+  schedule:
+    - cron: "30 1 * * 1-5"
+    - cron: "30 9 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-harian
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ambil kurs JISDOR & harga emas dari sumber resmi
+        run: python3 scripts/update_data.py
+      - name: Commit bila data berubah
+        run: |
+          if git diff --quiet -- data.json; then
+            echo "Data tidak berubah, tidak ada commit."
+            exit 0
+          fi
+          git config user.name "CekHariIni Bot"
+          git config user.email "admin@rmcindonesian.biz.id"
+          git add data.json
+          git commit -m "Update harian kurs & emas $(TZ=Asia/Jakarta date +%F)"
+          git push
