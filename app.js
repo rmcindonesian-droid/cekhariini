@@ -215,15 +215,15 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 
 /* ---------- modal Sponsor sebelum harga emas/kurs ----------
-   Sekali per sesi (sessionStorage), auto-tutup 3 detik, tombol tutup
-   langsung aktif + Esc + klik latar. Isi halaman TIDAK disembunyikan:
+   Sekali per sesi (sessionStorage), tombol inti aktif sesudah 5 detik,
+   tombol × jelas langsung aktif, auto-tutup 15 detik + Esc + klik latar. Isi halaman TIDAK disembunyikan:
    angka emas/kurs tetap utuh di HTML untuk pembaca dan Google, modal
    hanya lapisan JS sesaat di atasnya. Iklan memakai unit Adsterra
    300x250 yang sama dengan slot bawah, berlabel Sponsor jelas. */
 function modalSponsorHarga(){
   const halaman = location.pathname.split('/').pop() || '';
   if(!['harga-emas.html','harga-emas-pecahan.html','kurs-dolar.html'].includes(halaman)) return;
-  const KUNCI = 'cekhariini-modal-sponsor-v1';
+  const KUNCI = 'cekhariini-modal-sponsor-v2';
   try{
     if(sessionStorage.getItem(KUNCI)) return;
     sessionStorage.setItem(KUNCI, '1');
@@ -236,15 +236,16 @@ function modalSponsorHarga(){
       '<span class="modal-sponsor-label">Sponsor</span>' +
       '<button type="button" class="modal-sponsor-x" aria-label="Tutup iklan sponsor">&times;</button>' +
       '<div class="modal-sponsor-isi"></div>' +
-      '<p class="modal-sponsor-hitung" aria-live="polite">Menutup otomatis dalam 3 detik…</p>' +
-      '<button type="button" class="modal-sponsor-tutup">Tutup &amp; lihat harga</button>' +
+      '<p class="modal-sponsor-hitung" aria-live="polite">Tombol lihat harga aktif dalam 5 detik. Menutup otomatis dalam 15 detik.</p>' +
+      '<button type="button" class="modal-sponsor-tutup" disabled>Tunggu 5 detik…</button>' +
     '</div>';
   try{ latar.querySelector('.modal-sponsor-isi').appendChild(bingkaiAdsterra('bawah')); }catch(e){}
   document.body.appendChild(latar);
   const overflowAwal = document.body.style.overflow;
   document.body.style.overflow = 'hidden';
-  let sisa = 3, tertutup = false;
+  let sisaAktif = 5, sisaTutup = 15, tertutup = false;
   const teksHitung = latar.querySelector('.modal-sponsor-hitung');
+  const tombolInti = latar.querySelector('.modal-sponsor-tutup');
   const tutup = () => {
     if(tertutup) return;
     tertutup = true;
@@ -256,15 +257,25 @@ function modalSponsorHarga(){
   };
   const tombolEsc = e => { if(e.key === 'Escape') tutup(); };
   const jam = setInterval(() => {
-    sisa -= 1;
-    if(sisa > 0) teksHitung.textContent = 'Menutup otomatis dalam ' + sisa + ' detik…';
+    sisaTutup -= 1;
+    if(sisaAktif > 0) sisaAktif -= 1;
+    if(sisaAktif === 0 && tombolInti.disabled){
+      tombolInti.disabled = false;
+      tombolInti.textContent = 'Tutup & lihat harga';
+      tombolInti.focus();
+    } else if(sisaAktif > 0) {
+      tombolInti.textContent = 'Tunggu ' + sisaAktif + ' detik…';
+    }
+    teksHitung.textContent = sisaAktif > 0
+      ? 'Tombol lihat harga aktif dalam ' + sisaAktif + ' detik. Menutup otomatis dalam ' + sisaTutup + ' detik.'
+      : 'Menutup otomatis dalam ' + sisaTutup + ' detik.';
   }, 1000);
-  const batas = setTimeout(tutup, 3000);
+  const batas = setTimeout(tutup, 15000);
   latar.querySelector('.modal-sponsor-x').addEventListener('click', tutup);
-  latar.querySelector('.modal-sponsor-tutup').addEventListener('click', tutup);
+  tombolInti.addEventListener('click', tutup);
   latar.addEventListener('click', e => { if(e.target === latar) tutup(); });
   document.addEventListener('keydown', tombolEsc);
-  latar.querySelector('.modal-sponsor-tutup').focus();
+  latar.querySelector('.modal-sponsor-x').focus();
 }
 document.addEventListener("DOMContentLoaded",()=>{
   setTimeout(modalSponsorHarga, 350);

@@ -76,3 +76,5 @@ footer.site{background:var(--biru-tua);color:#cfe4f7;margin-top:40px;padding:26p
 .modal-sponsor-hitung{margin:10px 0;color:var(--redup);font-size:.9rem}
 .modal-sponsor-tutup{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--biru);color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .modal-sponsor-tutup:focus-visible,.modal-sponsor-x:focus-visible{outline:3px solid #ffb020;outline-offset:2px}
+
+.modal-sponsor-tutup:disabled{opacity:.55;cursor:wait}
