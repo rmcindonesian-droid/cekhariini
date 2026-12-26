@@ -1,0 +1,28 @@
+name: Update lowongan harian
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 08.00 WIB tiap hari
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update-lowongan
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ambil lowongan Jobicy API
+        run: python3 scripts/update_lowongan.py
+      - name: Commit bila berubah
+        run: |
+          if git diff --quiet -- lowongan.json; then echo "Tidak berubah."; exit 0; fi
+          git config user.name "CekHariIni Bot"
+          git config user.email "admin@rmcindonesian.biz.id"
+          git add lowongan.json
+          git commit -m "Update lowongan $(TZ=Asia/Jakarta date +%F)"
+          git push
