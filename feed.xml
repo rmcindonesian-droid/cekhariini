@@ -5,7 +5,14 @@
   <link rel="self" href="https://cekhariini.my.id/feed.xml"/>
   <link rel="alternate" href="https://cekhariini.my.id/"/>
   <id>https://cekhariini.my.id/</id>
-  <updated>2026-12-25T00:00:00+07:00</updated>
+  <updated>2026-12-26T00:00:00+07:00</updated>
+  <entry>
+    <title>Lowongan Kerja Terbaru Hari Ini — Teknologi, E-Commerce, Kesehatan &amp; BUMN</title>
+    <link rel="alternate" href="https://cekhariini.my.id/lowongan-kerja.html"/>
+    <id>https://cekhariini.my.id/lowongan-kerja.html</id>
+    <updated>2026-12-26T00:00:00+07:00</updated>
+    <summary>Pintu lowongan kerja terbaru dari sumber resmi Jobstreet, LinkedIn, Glints, KitaLulus, dan KarirHub Kemnaker, plus CV ATS gratis.</summary>
+  </entry>
   <entry>
     <title>CekHariIni — Kurs Dolar, Harga Emas, Libur &amp; UMP Hari Ini</title>
     <link rel="alternate" href="https://cekhariini.my.id/"/>
@@ -104,4 +111,5 @@
     <updated>2026-12-25T00:00:00+07:00</updated>
     <summary>Daftar UMP 2027 per provinsi yang berlaku 1 Januari 2027, dari DKI Jakarta Rp6.136.941 sampai NTT Rp2.602.441, lengkap dengan persentase kenaikan.</summary>
   </entry>
+<entry><title>Cek Harian — Kurs, Emas &amp; Libur</title><link href="https://cekhariini.my.id/cek-harian.html"/><id>https://cekhariini.my.id/cek-harian.html</id><updated>2026-12-26T16:30:00+07:00</updated><summary>Halaman harian baru: simpan, bagikan, cek lagi besok.</summary></entry>
 </feed>
