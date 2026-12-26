@@ -158,30 +158,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
 });
 
-/* ---------- iklan Monetag vignette + in-page push ----------
-   Vignette zone 12562373, In-Page Push zone 12562377. Pola AlatGratis:
-   lapisan melayang/vignette dipicu ketukan, jadi dimuat tertunda 20 detik
-   (halaman ini tanpa unggah berkas) supaya ketukan pertama pada
-   kalkulator/tautan tidak termakan iklan. Banner/native Adsterra dan
-   banner Adcash tetap langsung di slot Sponsor; Adcash In-Page Push
-   tetap tertunda 8 detik. Tanpa popunder/multitag.
-   CATATAN: domain tag n6wxm.com/nap5k.com mengikuti pola AlatGratis;
-   belum terkonfirmasi sama untuk "Luminous tag" CekHariIni — cek kode
-   persis di Get tag Monetag / impresi dashboard, ganti bila beda. */
-let monetagDimuat = false;
-function muatMonetag(){
-  if(monetagDimuat) return;
-  monetagDimuat = true;
-  [['12562373', 'https://n6wxm.com/vignette.min.js'],
-   ['12562377', 'https://nap5k.com/tag.min.js']].forEach(([zone, src])=>{
-    const s = document.createElement('script');
-    s.dataset.zone = zone; s.src = src; s.async = true;
-    document.head.appendChild(s);
-  });
-}
-document.addEventListener("DOMContentLoaded",()=>{
-  setTimeout(muatMonetag, 20000);
-});
+/* Monetag vignette 12562373 + in-page push 12562377: tag head di semua halaman (Installation check lulus 2026-12-26). Injeksi tertunda app.js dihapus supaya tidak dobel. */
 
 
 /* Slot kosong jangan jadi kotak raksasa: cek isi nyata berkala, collapse
