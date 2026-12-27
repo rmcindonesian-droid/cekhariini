@@ -170,7 +170,7 @@ function slotTerisi(el){
     if(n.tagName==='IFRAME' && n.srcdoc){
       try{
         const d=n.contentDocument;
-        const isi=d && d.body && d.body.querySelector('iframe,img,a,ins,div[id^="container-"] > *,div > *');
+        const isi=d && d.body && d.body.querySelector('iframe,img,a,ins');
         const tinggiIsi=d && d.body ? Math.max(d.body.scrollHeight||0,d.documentElement.scrollHeight||0) : 0;
         if(isi && tinggiIsi>20) return true;
         continue;
@@ -186,7 +186,7 @@ function rapikanSlotKosong(){
   });
 }
 document.addEventListener("DOMContentLoaded",()=>{
-  [2500,5000,9000,15000].forEach(ms=>setTimeout(rapikanSlotKosong,ms));
+  [6000,9000,15000].forEach(ms=>setTimeout(rapikanSlotKosong,ms));
   const obs=new MutationObserver(()=>setTimeout(rapikanSlotKosong,300));
   document.querySelectorAll('.slot-iklan:not(.promo-sendiri)').forEach(el=>{el.classList.add('slot-menunggu');obs.observe(el,{childList:true,subtree:true,attributes:true});}); if(false) document.querySelectorAll('.slot-iklan:not(.promo-sendiri)').forEach(el=>obs.observe(el,{childList:true,subtree:true,attributes:true}));
 });

@@ -125,6 +125,9 @@ def main() -> int:
         if buyback and int(buyback) != data["emas"]["buyback_per_gram"]:
             data["emas"]["buyback_per_gram"] = int(buyback)
             berubah = True
+        if data["emas"]["tanggal"] != hari_ini:
+            data["emas"]["tanggal"] = hari_ini
+            berubah = True
     else:
         print("emas: sumber resmi tidak terambil, data lama dipertahankan")
 
