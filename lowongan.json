@@ -1,10 +1,32 @@
 {
- "diperbarui": "2026-12-27T13:56:54+07:00",
+ "diperbarui": "2026-12-28T14:52:38+07:00",
  "sumber": "Jobicy",
  "sumber_url": "https://jobicy.com",
  "atribusi": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That’s all! You might be building something amazing, we wish you the best of luck!",
- "jumlah": 25,
+ "jumlah": 22,
  "lowongan": [
+  {
+   "judul": "Workforce Management - Real Time Analyst",
+   "perusahaan": "Clipboard",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Director",
+   "industri": "Product & Operations",
+   "tanggal": "2026-12-28",
+   "url": "https://jobicy.com/jobs/172367-workforce-management-real-time-analyst-4",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Business Unit Head - Thailand",
+   "perusahaan": "BJAK",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Senior",
+   "industri": "Product & Operations",
+   "tanggal": "2026-12-27",
+   "url": "https://jobicy.com/jobs/172093-business-unit-head-thailand",
+   "sumber": "Jobicy"
+  },
   {
    "judul": "Cloud Engineering Manager",
    "perusahaan": "Canonical",
@@ -223,61 +245,6 @@
    "industri": "QA & Testing",
    "tanggal": "2026-12-22",
    "url": "https://jobicy.com/jobs/151013-distributed-systems-testing-software-engineer-python-go",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Developer Support Engineer",
-   "perusahaan": "RevenueCat",
-   "geo": "APAC,  EMEA,  LATAM,  Canada,  USA",
-   "tipe": "Full-Time",
-   "level": "Any",
-   "industri": "Technical Support",
-   "tanggal": "2026-12-21",
-   "url": "https://jobicy.com/jobs/163453-developer-support-engineer-2",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Account Director",
-   "perusahaan": "Superside",
-   "geo": "Anywhere",
-   "tipe": "Contract",
-   "level": "Director",
-   "industri": "Customer Support & Success",
-   "tanggal": "2026-12-21",
-   "url": "https://jobicy.com/jobs/151032-account-director",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Conceptual Copywriter",
-   "perusahaan": "Superside",
-   "geo": "Anywhere",
-   "tipe": "Contract",
-   "level": "Senior",
-   "industri": "Content & Editorial",
-   "tanggal": "2026-12-21",
-   "url": "https://jobicy.com/jobs/153612-conceptual-copywriter",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Customer Engineer, APAC",
-   "perusahaan": "Cresta",
-   "geo": "APAC",
-   "tipe": "Full-Time",
-   "level": "Midweight",
-   "industri": "Technical Support",
-   "tanggal": "2026-12-21",
-   "url": "https://jobicy.com/jobs/150935-customer-engineer-apac",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Senior Engineering Manager",
-   "perusahaan": "FirstPrinciples",
-   "geo": "Anywhere",
-   "tipe": "Full-Time",
-   "level": "Senior",
-   "industri": "Software Engineering",
-   "tanggal": "2026-12-20",
-   "url": "https://jobicy.com/jobs/170195-senior-engineering-manager-4",
    "sumber": "Jobicy"
   }
  ]
