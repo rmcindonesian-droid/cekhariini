@@ -21,11 +21,17 @@ Perbaikan:
   recordedDate hari ini. Angka hanya diterima bila masuk akal dan tanggal
   rekam tidak lebih lama dari data yang ada.
 - Tanggal emas ikut hari ambil walau harga sama.
+- Angka statis di HTML (yang dibaca Google/no-JS sebelum app.js jalan)
+  ikut disinkron dari data.json tiap jalan: data-kurs/data-emas/
+  data-buyback/data-spread, tanggal, kalimat FAQ/JSON-LD, tabel pecahan.
+  Tanpa ini halaman tampil basi walau data.json segar.
 - Bila dua-duanya gagal DAN data sudah basi (kurs >4 hari / emas >1 hari),
   keluar 1 supaya workflow merah terlihat, bukan hijau palsu.
 """
 import json
+import os
 import re
+import subprocess
 import sys
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -151,6 +157,68 @@ def harga_emas():
     return emas_cadangan_api()
 
 
+NAMA_BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni",
+              "Juli", "Agustus", "September", "Oktober", "November",
+              "Desember"]
+
+
+def rp(nilai: float) -> str:
+    return "Rp" + f"{round(nilai):,}".replace(",", ".")
+
+
+def tgl_id(iso: str) -> str:
+    t = date.fromisoformat(iso)
+    return f"{t.day} {NAMA_BULAN[t.month - 1]} {t.year}"
+
+
+def sinkron_html(data: dict) -> list[str]:
+    """Samakan angka statis HTML dengan data.json. Kembalikan berkas berubah."""
+    kurs, emas = data["kurs"], data["emas"]
+    ganti = [
+        (r'(data-kurs(?![-\w])[^>]*>)Rp[\d.]+', r"\g<1>" + rp(kurs["usd_idr"])),
+        (r'(data-emas(?![-\w])[^>]*>)Rp[\d.]+', r"\g<1>" + rp(emas["per_gram"])),
+        (r'(data-buyback[^>]*>)Rp[\d.]+', r"\g<1>" + rp(emas["buyback_per_gram"])),
+        (r'(data-spread[^>]*>)Rp[\d.]+',
+         r"\g<1>" + rp(emas["per_gram"] - emas["buyback_per_gram"])),
+        (r'(data-kurs-tanggal[^>]*>)[^<]+', r"\g<1>" + tgl_id(kurs["tanggal"])),
+        (r'(data-emas-tanggal[^>]*>)[^<]+', r"\g<1>" + tgl_id(emas["tanggal"])),
+        (r'Rp[\d.]+ per dolar AS pada \d{1,2} \w+ \d{4}',
+         f'{rp(kurs["usd_idr"])} per dolar AS pada {tgl_id(kurs["tanggal"])}'),
+        (r'(Buyback Logam Mulia terakhir )Rp[\d.]+( per gram pada )\d{1,2} \w+ \d{4}',
+         r"\g<1>" + rp(emas["buyback_per_gram"]) + r"\g<2>" + tgl_id(emas["tanggal"])),
+        (r'(Logam Mulia terakhir )Rp[\d.]+( per gram pada )\d{1,2} \w+ \d{4}',
+         r"\g<1>" + rp(emas["per_gram"]) + r"\g<2>" + tgl_id(emas["tanggal"])),
+    ]
+
+    def tabel(m: re.Match) -> str:
+        kolom = int(m.group(1))
+        baris = []
+        for p in emas.get("pecahan", []):
+            gram = str(p["gram"]).replace(".", ",")
+            sel = f'<td>{gram} gram</td><td class="kanan">{rp(p["harga"])}</td>'
+            if kolom >= 4:
+                sel += (f'<td class="kanan">{rp(p["harga"] / p["gram"])}</td>'
+                        f'<td class="kanan">{rp(emas["buyback_per_gram"] * p["gram"])}</td>')
+            baris.append(f"<tr>{sel}</tr>")
+        return f'<tbody data-pecahan="{kolom}">' + "".join(baris) + "</tbody>"
+
+    berubah = []
+    for berkas in sorted(AKAR.glob("*.html")):
+        isi = berkas.read_text()
+        baru = isi
+        for pola, pengganti in ganti:
+            baru = re.sub(pola, pengganti, baru)
+        if emas.get("pecahan"):
+            baru = re.sub(r'<tbody data-pecahan="(\d+)">.*?</tbody>',
+                          tabel, baru, flags=re.S)
+        if baru != isi:
+            berkas.write_text(baru)
+            berubah.append(berkas.name)
+    if berubah:
+        print("HTML statis disinkron:", ", ".join(berubah))
+    return berubah
+
+
 def main() -> int:
     data = json.loads(DATA.read_text())
     berubah = False
@@ -206,6 +274,28 @@ def main() -> int:
         print("data.json ditulis ulang")
     else:
         print("tidak ada perubahan, data.json tidak disentuh")
+
+    html_berubah = sinkron_html(data)
+
+    # Di runner GitHub, commit data+HTML sekalian dari sini: langkah commit
+    # workflow lama hanya mengangkut data.json, dan token login pemilik
+    # tidak punya scope workflow buat mengubah file workflow itu.
+    # Push gagal = warning saja; langkah workflow tetap commit data.json
+    # dan jalan berikut menyinkron HTML lagi.
+    if os.environ.get("GITHUB_ACTIONS") == "true" and (berubah or html_berubah):
+        try:
+            for perintah in (
+                    ["git", "config", "user.name", "CekHariIni Bot"],
+                    ["git", "config", "user.email", "admin@rmcindonesian.biz.id"],
+                    ["git", "add", "data.json", "*.html"],
+                    ["git", "commit", "-m",
+                     f"Update harian kurs & emas {hari_ini.isoformat()}"],
+                    ["git", "push"]):
+                subprocess.run(perintah, cwd=AKAR, check=True,
+                               capture_output=True, text=True)
+            print("data+HTML ter-commit & ter-push dari script")
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::commit data+HTML dari script gagal: {e}")
 
     basi = []
     if (hari_ini - date.fromisoformat(data["kurs"]["tanggal"])).days > 4:
