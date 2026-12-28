@@ -219,6 +219,29 @@ def sinkron_html(data: dict) -> list[str]:
     return berubah
 
 
+def sinkron_sitemap(berkas_html: list[str], hari_ini: date) -> bool:
+    """Perbarui lastmod sitemap hanya untuk halaman yang isinya berubah."""
+    peta = {"index.html": "https://cekhariini.my.id/"}
+    target = {peta.get(b, f"https://cekhariini.my.id/{b}") for b in berkas_html}
+    if not target:
+        return False
+    berkas = AKAR / "sitemap.xml"
+    isi = berkas.read_text()
+
+    def ganti(m: re.Match) -> str:
+        if m.group(1) in target:
+            return (f"<loc>{m.group(1)}</loc>"
+                    f"<lastmod>{hari_ini.isoformat()}</lastmod>")
+        return m.group(0)
+
+    baru = re.sub(r"<loc>([^<]+)</loc>\s*<lastmod>[^<]+</lastmod>", ganti, isi)
+    if baru != isi:
+        berkas.write_text(baru)
+        print("sitemap lastmod diperbarui:", ", ".join(sorted(target)))
+        return True
+    return False
+
+
 def main() -> int:
     data = json.loads(DATA.read_text())
     berubah = False
@@ -276,18 +299,19 @@ def main() -> int:
         print("tidak ada perubahan, data.json tidak disentuh")
 
     html_berubah = sinkron_html(data)
+    sitemap_berubah = sinkron_sitemap(html_berubah, hari_ini)
 
     # Di runner GitHub, commit data+HTML sekalian dari sini: langkah commit
     # workflow lama hanya mengangkut data.json, dan token login pemilik
     # tidak punya scope workflow buat mengubah file workflow itu.
     # Push gagal = warning saja; langkah workflow tetap commit data.json
     # dan jalan berikut menyinkron HTML lagi.
-    if os.environ.get("GITHUB_ACTIONS") == "true" and (berubah or html_berubah):
+    if os.environ.get("GITHUB_ACTIONS") == "true" and (berubah or html_berubah or sitemap_berubah):
         try:
             for perintah in (
                     ["git", "config", "user.name", "CekHariIni Bot"],
                     ["git", "config", "user.email", "admin@rmcindonesian.biz.id"],
-                    ["git", "add", "data.json", "*.html"],
+                    ["git", "add", "data.json", "*.html", "sitemap.xml"],
                     ["git", "commit", "-m",
                      f"Update harian kurs & emas {hari_ini.isoformat()}"],
                     ["git", "push"]):
