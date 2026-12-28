@@ -158,7 +158,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
 });
 
-/* Monetag vignette 12562373 + in-page push 12562377: tag head di semua halaman (Installation check lulus 2026-12-26). Injeksi tertunda app.js dihapus supaya tidak dobel. */
+/* Monetag in-page push 12562377: tag head di semua halaman. Vignette 12562373 dicabut 2026-12-28, popup tengah menyesatkan. Injeksi tertunda app.js dihapus supaya tidak dobel. */
 
 
 /* Slot kosong jangan jadi kotak raksasa: cek isi nyata berkala, collapse
