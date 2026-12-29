@@ -1,52 +1,52 @@
 {
-  "diperbarui": "2026-12-29T03:14:47+07:00",
+  "diperbarui": "2026-12-29T15:32:45+07:00",
   "emas": {
-    "buyback_per_gram": 2172000,
+    "buyback_per_gram": 2148000,
     "catatan": "Harga dasar Butik Emas Logam Mulia, belum termasuk PPh 22 pembelian 0,25%. Harga gerai lain dapat berbeda.",
     "pecahan": [
       {
         "gram": 1,
-        "harga": 2442000
+        "harga": 2424000
       },
       {
         "gram": 2,
-        "harga": 4824000
+        "harga": 4788000
       },
       {
         "gram": 3,
-        "harga": 7211000
+        "harga": 7157000
       },
       {
         "gram": 5,
-        "harga": 11985000
+        "harga": 11895000
       },
       {
         "gram": 10,
-        "harga": 23915000
+        "harga": 23735000
       },
       {
         "gram": 25,
-        "harga": 59662000
+        "harga": 59212000
       },
       {
         "gram": 50,
-        "harga": 119245000
+        "harga": 118345000
       },
       {
         "gram": 100,
-        "harga": 238412000
+        "harga": 236612000
       },
       {
         "gram": 500,
-        "harga": 1191320000
+        "harga": 1182320000
       },
       {
         "gram": 1000,
-        "harga": 2382600000
+        "harga": 2364600000
       }
     ],
-    "per_gram": 2442000,
-    "sebelumnya_per_gram": 2440000,
+    "per_gram": 2424000,
+    "sebelumnya_per_gram": 2442000,
     "sumber": "Logam Mulia (PT Aneka Tambang Tbk)",
     "sumber_url": "https://www.logammulia.com/id/harga-emas-hari-ini",
     "tanggal": "2026-12-29"
@@ -78,7 +78,7 @@
     {
       "tanggal": "2026-12-29",
       "usd_idr": 18458,
-      "emas_per_gram": 2442000
+      "emas_per_gram": 2424000
     }
   ]
 }
