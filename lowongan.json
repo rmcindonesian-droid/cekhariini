@@ -1,10 +1,54 @@
 {
- "diperbarui": "2026-12-28T14:52:38+07:00",
+ "diperbarui": "2026-12-29T14:58:37+07:00",
  "sumber": "Jobicy",
  "sumber_url": "https://jobicy.com",
  "atribusi": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That’s all! You might be building something amazing, we wish you the best of luck!",
- "jumlah": 22,
+ "jumlah": 18,
  "lowongan": [
+  {
+   "judul": "Senior Data Engineer",
+   "perusahaan": "WOO X",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Senior",
+   "industri": "Data Science & Analytics",
+   "tanggal": "2026-12-29",
+   "url": "https://jobicy.com/jobs/172968-senior-data-engineer",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Support Engineer (APAC - Weekends)",
+   "perusahaan": "Supabase",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Any",
+   "industri": "Technical Support",
+   "tanggal": "2026-12-29",
+   "url": "https://jobicy.com/jobs/172965-support-engineer-apac-weekends-2",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Solution Architect – AI / GenAI (Salesforce / ServiceNow)",
+   "perusahaan": "Neuron7.ai",
+   "geo": "APAC,  USA",
+   "tipe": "Full-Time",
+   "level": "Senior",
+   "industri": "Software Engineering",
+   "tanggal": "2026-12-28",
+   "url": "https://jobicy.com/jobs/172879-solution-architect-ai-genai-salesforce-servicenow",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Database Support Engineer (APAC)",
+   "perusahaan": "Supabase",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Senior",
+   "industri": "Technical Support",
+   "tanggal": "2026-12-28",
+   "url": "https://jobicy.com/jobs/172420-database-support-engineer-apac-2",
+   "sumber": "Jobicy"
+  },
   {
    "judul": "Workforce Management - Real Time Analyst",
    "perusahaan": "Clipboard",
@@ -157,94 +201,6 @@
    "industri": "Data Science & Analytics",
    "tanggal": "2026-12-23",
    "url": "https://jobicy.com/jobs/170902-206840-data-architect-snr",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Database Support Engineer (Japanese Speaking)",
-   "perusahaan": "Supabase",
-   "geo": "APAC",
-   "tipe": "Full-Time",
-   "level": "Entry-Level, Junior",
-   "industri": "Technical Support",
-   "tanggal": "2026-12-22",
-   "url": "https://jobicy.com/jobs/156249-database-support-engineer-japanese-speaking",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Graduate Customer Success Manager",
-   "perusahaan": "Canonical",
-   "geo": "Anywhere",
-   "tipe": "Full-Time",
-   "level": "Any",
-   "industri": "Customer Support & Success",
-   "tanggal": "2026-12-22",
-   "url": "https://jobicy.com/jobs/153669-graduate-customer-success-manager",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Global Financial Crime/Sanctions Legal Counsel",
-   "perusahaan": "Binance",
-   "geo": "APAC,  Europe,  UAE",
-   "tipe": "Full-Time",
-   "level": "Senior",
-   "industri": "Legal & Compliance",
-   "tanggal": "2026-12-22",
-   "url": "https://jobicy.com/jobs/153656-global-financial-crime-sanctions-legal-counsel",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Associate Linux Support Engineer",
-   "perusahaan": "Canonical",
-   "geo": "Anywhere",
-   "tipe": "Full-Time",
-   "level": "Midweight",
-   "industri": "Technical Support",
-   "tanggal": "2026-12-22",
-   "url": "https://jobicy.com/jobs/151014-associate-linux-support-engineer",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Software Engineer - Secure Container Images",
-   "perusahaan": "Canonical",
-   "geo": "Anywhere",
-   "tipe": "Full-Time",
-   "level": "Senior",
-   "industri": "Software Engineering",
-   "tanggal": "2026-12-22",
-   "url": "https://jobicy.com/jobs/150994-software-engineer-secure-container-images",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Finnish Tech Linguistic Tester",
-   "perusahaan": "Welo Global",
-   "geo": "Anywhere",
-   "tipe": "Full-Time",
-   "level": "Entry-Level, Junior",
-   "industri": "QA & Testing",
-   "tanggal": "2026-12-22",
-   "url": "https://jobicy.com/jobs/146757-finnish-tech-linguistic-tester",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Alliances & Channels Leader",
-   "perusahaan": "Canonical",
-   "geo": "Anywhere",
-   "tipe": "Full-Time",
-   "level": "Senior",
-   "industri": "Business Development",
-   "tanggal": "2026-12-22",
-   "url": "https://jobicy.com/jobs/151015-alliances-channels-leader-2",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Distributed Systems Testing Software Engineer, Python / Go",
-   "perusahaan": "Canonical",
-   "geo": "Anywhere",
-   "tipe": "Full-Time",
-   "level": "Any",
-   "industri": "QA & Testing",
-   "tanggal": "2026-12-22",
-   "url": "https://jobicy.com/jobs/151013-distributed-systems-testing-software-engineer-python-go",
    "sumber": "Jobicy"
   }
  ]
