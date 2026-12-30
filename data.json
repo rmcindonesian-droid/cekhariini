@@ -1,5 +1,5 @@
 {
-  "diperbarui": "2026-12-30T15:06:55+07:00",
+  "diperbarui": "2026-12-30T21:46:10+07:00",
   "emas": {
     "buyback_per_gram": 2120000,
     "catatan": "Harga dasar Butik Emas Logam Mulia, belum termasuk PPh 22 pembelian 0,25%. Harga gerai lain dapat berbeda.",
@@ -53,11 +53,11 @@
   },
   "kurs": {
     "catatan": "Kurs referensi JISDOR hari kerja terakhir. Bukan kurs transaksi bank/money changer.",
-    "sebelumnya": 18442,
+    "sebelumnya": 18458,
     "sumber": "Bank Indonesia (JISDOR)",
     "sumber_url": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
-    "tanggal": "2026-12-28",
-    "usd_idr": 18458
+    "tanggal": "2026-12-30",
+    "usd_idr": 18495
   },
   "riwayat": [
     {
@@ -82,7 +82,7 @@
     },
     {
       "tanggal": "2026-12-30",
-      "usd_idr": 18458,
+      "usd_idr": 18495,
       "emas_per_gram": 2414000
     }
   ]
