@@ -25,8 +25,12 @@ Perbaikan:
   ikut disinkron dari data.json tiap jalan: data-kurs/data-emas/
   data-buyback/data-spread, tanggal, kalimat FAQ/JSON-LD, tabel pecahan.
   Tanpa ini halaman tampil basi walau data.json segar.
-- Bila dua-duanya gagal DAN data sudah basi (kurs >4 hari / emas >1 hari),
-  keluar 1 supaya workflow merah terlihat, bukan hijau palsu.
+- Bila data basi (kurs lewat 1 hari kerja dari publikasi JISDOR terakhir
+  yang seharusnya terbit / emas >1 hari), keluar 1 supaya workflow merah
+  terlihat, bukan hijau palsu. Ambang lama kurs >4 hari menyembunyikan
+  macet 29-30 Des 2026: halaman BI menjawab halaman blokir WAF untuk IP
+  datacenter runner GitHub (18 KB, tanpa tabel), jadi pengambilan resmi
+  jalan juga dari Linux rumah lewat cron scripts/jalan_linux.sh.
 """
 import json
 import os
@@ -68,7 +72,20 @@ def kurs_jisdor() -> tuple[float, str] | None:
             nilai = angka_id(m.group(4))
             if 10_000 <= nilai <= 30_000:
                 return nilai, tgl.isoformat()
-        print("tabel JISDOR tidak ke-parse", file=sys.stderr)
+        # Cadangan parse teks polos: struktur tabel bisa berubah, yang
+        # penting pasangan tanggal + Rp nilai pertama (terbaru).
+        teks = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+        m = re.search(
+            r"(\d{1,2})\s+(" + "|".join(BULAN) + r")\s+(\d{4})\s+"
+            r"Rp\s*([\d.]+,\d+)", teks)
+        if m:
+            tgl = date(int(m.group(3)), BULAN[m.group(2)], int(m.group(1)))
+            nilai = angka_id(m.group(4))
+            if 10_000 <= nilai <= 30_000:
+                return nilai, tgl.isoformat()
+        print(f"tabel JISDOR tidak ke-parse (halaman {len(html)} byte"
+              + (", dugaan blokir WAF IP datacenter" if len(html) < 60_000
+                 else "") + ")", file=sys.stderr)
     except Exception as e:  # noqa: BLE001
         print(f"halaman JISDOR gagal: {e}", file=sys.stderr)
     # Cadangan web service BI: angka desimal titik, ambil tanggal paling baru.
@@ -306,7 +323,9 @@ def main() -> int:
     # tidak punya scope workflow buat mengubah file workflow itu.
     # Push gagal = warning saja; langkah workflow tetap commit data.json
     # dan jalan berikut menyinkron HTML lagi.
-    if os.environ.get("GITHUB_ACTIONS") == "true" and (berubah or html_berubah or sitemap_berubah):
+    if (os.environ.get("GITHUB_ACTIONS") == "true"
+            or os.environ.get("CEKHARIINI_COMMIT") == "1") and (
+            berubah or html_berubah or sitemap_berubah):
         try:
             for perintah in (
                     ["git", "config", "user.name", "CekHariIni Bot"],
@@ -322,8 +341,25 @@ def main() -> int:
             print(f"::warning::commit data+HTML dari script gagal: {e}")
 
     basi = []
-    if (hari_ini - date.fromisoformat(data["kurs"]["tanggal"])).days > 4:
-        basi.append(f"kurs {data['kurs']['tanggal']}")
+    # JISDOR terbit hari kerja ~15.15 WIB; beri tenggang sampai 16.30 WIB.
+    sekarang = datetime.now(WIB)
+    seharusnya = hari_ini
+    if seharusnya.weekday() < 5 and (sekarang.hour, sekarang.minute) < (16, 30):
+        seharusnya -= timedelta(days=1)
+    while seharusnya.weekday() >= 5:
+        seharusnya -= timedelta(days=1)
+    tgl_kurs = date.fromisoformat(data["kurs"]["tanggal"])
+    tertinggal, d = 0, tgl_kurs
+    while d < seharusnya:
+        d += timedelta(days=1)
+        if d.weekday() < 5:
+            tertinggal += 1
+    if tertinggal > 1:
+        basi.append(f"kurs {data['kurs']['tanggal']} tertinggal "
+                    f"{tertinggal} hari kerja dari {seharusnya.isoformat()}")
+    elif tertinggal == 1:
+        print(f"::warning::kurs tertinggal 1 hari kerja "
+              f"({data['kurs']['tanggal']} vs {seharusnya.isoformat()})")
     if (hari_ini - date.fromisoformat(data["emas"]["tanggal"])).days > 1:
         basi.append(f"emas {data['emas']['tanggal']}")
     if basi:
