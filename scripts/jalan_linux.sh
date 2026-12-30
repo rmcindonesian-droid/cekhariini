@@ -4,7 +4,7 @@
 # perubahan = tidak ada commit. Log di ~/cekhariini-kurs.log.
 cd "$HOME/cekhariini" || exit 1
 {
-  echo "== $(date \"+%F %T %Z\") jalan_linux"
+  echo "== $(date "+%F %T %Z") jalan_linux"
   git pull -q --ff-only || echo "git pull gagal, lanjut data lokal"
   CEKHARIINI_COMMIT=1 python3 scripts/update_data.py
   echo "keluar: $?"
