@@ -1,10 +1,76 @@
 {
- "diperbarui": "2026-12-30T14:45:10+07:00",
+ "diperbarui": "2026-12-31T14:47:24+07:00",
  "sumber": "Jobicy",
  "sumber_url": "https://jobicy.com",
  "atribusi": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That’s all! You might be building something amazing, we wish you the best of luck!",
- "jumlah": 22,
+ "jumlah": 25,
  "lowongan": [
+  {
+   "judul": "Software Engineer- Agentic AI & Integrations",
+   "perusahaan": "WIN Home Inspection",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Any",
+   "industri": "Software Engineering",
+   "tanggal": "2026-12-31",
+   "url": "https://jobicy.com/jobs/173681-software-engineer-agentic-ai-integrations-2",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "HR Business Partner",
+   "perusahaan": "KnowBe4, Inc.",
+   "geo": "Anywhere",
+   "tipe": "Full-Time",
+   "level": "Director",
+   "industri": "HR & Recruiting",
+   "tanggal": "2026-12-31",
+   "url": "https://jobicy.com/jobs/173676-hr-business-partner",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Senior Accountant - US GAAP",
+   "perusahaan": "WIN Home Inspection",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Senior",
+   "industri": "Finance & Accounting",
+   "tanggal": "2026-12-31",
+   "url": "https://jobicy.com/jobs/173670-senior-accountant-us-gaap",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Cloud Field Engineer",
+   "perusahaan": "Canonical",
+   "geo": "Anywhere",
+   "tipe": "Full-Time",
+   "level": "Any",
+   "industri": "DevOps & Infrastructure",
+   "tanggal": "2026-12-30",
+   "url": "https://jobicy.com/jobs/173561-cloud-field-engineer-2",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Software Engineer II, Risk Engineering",
+   "perusahaan": "Flex",
+   "geo": "Anywhere",
+   "tipe": "Full-Time",
+   "level": "Senior",
+   "industri": "Software Engineering",
+   "tanggal": "2026-12-30",
+   "url": "https://jobicy.com/jobs/173461-software-engineer-ii-risk-engineering",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Data Engineer",
+   "perusahaan": "WIN Home Inspection",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Any",
+   "industri": "Data Science & Analytics",
+   "tanggal": "2026-12-30",
+   "url": "https://jobicy.com/jobs/173452-data-engineer-2",
+   "sumber": "Jobicy"
+  },
   {
    "judul": "Senior Software Engineer",
    "perusahaan": "Convera",
@@ -212,39 +278,6 @@
    "industri": "Technical Support",
    "tanggal": "2026-12-24",
    "url": "https://jobicy.com/jobs/171231-support-engineer-apac-2",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Manager Growth & Strategy",
-   "perusahaan": "WIN Home Inspection",
-   "geo": "APAC",
-   "tipe": "Full-Time",
-   "level": "Any",
-   "industri": "Project & Program Management",
-   "tanggal": "2026-12-24",
-   "url": "https://jobicy.com/jobs/171067-manager-growth-strategy",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Director of Growth, APAC",
-   "perusahaan": "Neros Technologies",
-   "geo": "APAC",
-   "tipe": "Full-Time",
-   "level": "Director",
-   "industri": "Business Development",
-   "tanggal": "2026-12-23",
-   "url": "https://jobicy.com/jobs/170909-director-of-growth-apac",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "206840 - Data Architect-Snr",
-   "perusahaan": "Orion Innovation",
-   "geo": "Anywhere",
-   "tipe": "Contract",
-   "level": "Senior",
-   "industri": "Data Science & Analytics",
-   "tanggal": "2026-12-23",
-   "url": "https://jobicy.com/jobs/170902-206840-data-architect-snr",
    "sumber": "Jobicy"
   }
  ]
