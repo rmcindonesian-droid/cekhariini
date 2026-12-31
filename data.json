@@ -1,5 +1,5 @@
 {
-  "diperbarui": "2026-12-31T16:45:07+07:00",
+  "diperbarui": "2027-01-01T00:25:48+07:00",
   "emas": {
     "buyback_per_gram": 2113000,
     "catatan": "Harga dasar Butik Emas Logam Mulia, belum termasuk PPh 22 pembelian 0,25%. Harga gerai lain dapat berbeda.",
@@ -49,7 +49,7 @@
     "sebelumnya_per_gram": 2414000,
     "sumber": "Logam Mulia (PT Aneka Tambang Tbk)",
     "sumber_url": "https://www.logammulia.com/id/harga-emas-hari-ini",
-    "tanggal": "2026-12-31"
+    "tanggal": "2027-01-01"
   },
   "kurs": {
     "catatan": "Kurs referensi JISDOR hari kerja terakhir. Bukan kurs transaksi bank/money changer.",
@@ -87,6 +87,11 @@
     },
     {
       "tanggal": "2026-12-31",
+      "usd_idr": 18491,
+      "emas_per_gram": 2412000
+    },
+    {
+      "tanggal": "2027-01-01",
       "usd_idr": 18491,
       "emas_per_gram": 2412000
     }
