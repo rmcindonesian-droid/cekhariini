@@ -90,3 +90,13 @@ html,body{overflow-x:clip}
 .iklan-nempel-isi iframe{max-width:100%}
 .iklan-nempel-isi .slot-iklan{border:0;background:transparent;padding:0;margin:0;max-width:100%}
 .iklan-nempel-isi .slot-iklan .label{display:none}
+
+/* Responsive seluler 2027-01-01 */
+html,body{max-width:100%;overflow-x:clip}
+img,iframe,video{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto}
+@media(max-width:760px){
+ nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+ nav::-webkit-scrollbar{display:none}
+ nav a{white-space:nowrap;flex:0 0 auto}
+}
