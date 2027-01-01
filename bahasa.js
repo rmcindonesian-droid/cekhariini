@@ -13,7 +13,7 @@
     "Lihat": ["View","Ver","Ver","Ansehen","Voir","عرض","देखें","見る","보기","查看","Смотреть"],
     "Buka AlatGratis": ["Open AlatGratis","Abrir AlatGratis","Abrir AlatGratis","AlatGratis öffnen","Ouvrir AlatGratis","افتح AlatGratis","AlatGratis खोलें","AlatGratisを開く","AlatGratis 열기","打开 AlatGratis","Открыть AlatGratis"],
     "Buka CekHariIni": ["Open CekHariIni","Abrir CekHariIni","Abrir CekHariIni","CekHariIni öffnen","Ouvrir CekHariIni","افتح CekHariIni","CekHariIni खोलें","CekHariIniを開く","CekHariIni 열기","打开 CekHariIni","Открыть CekHariIni"],
-    "Aplikasi ringan buatan Indonesia": ["Lightweight apps made in Indonesia","Apps ligeras hechas en Indonesia","Apps leves feitos na Indonésia","Leichte Apps aus Indonesien","Applications légères d'Indonésie","تطبيقات خفيفة من إندونيسيا","इंडोनेशिया के हल्के ऐप्स","インドネシア製の軽量アプリ","인도네시아에서 만든 가벼운 앱","印度尼西亚制造的轻量应用","Лёгкие приложения из Индонезии"],
+    "Aplikasi ringan untuk semua": ["Lightweight apps for everyone","Apps ligeras para todos","Apps leves para todos","Leichte Apps für alle","Applications légères pour tous","تطبيقات خفيفة للجميع","सभी के लिए हल्के ऐप्स","みんなのための軽量アプリ","모두를 위한 가벼운 앱","人人都能用的轻量应用","Лёгкие приложения для всех"],
     "Kompres Foto": ["Compress Photo","Comprimir foto","Comprimir foto","Foto komprimieren","Compresser une photo","ضغط الصور","फ़ोटो कंप्रेस करें","写真を圧縮","사진 압축","压缩照片","Сжать фото"],
     "Surat Lamaran": ["Cover Letter","Carta de presentación","Carta de apresentação","Bewerbungsschreiben","Lettre de motivation","خطاب التقديم","आवेदन पत्र","志望動機書","자기소개서","求职信","Сопроводительное письмо"],
     "Buat QR": ["Create QR","Crear QR","Criar QR","QR erstellen","Créer un QR","إنشاء QR","QR बनाएं","QR作成","QR 만들기","生成二维码","Создать QR"],
