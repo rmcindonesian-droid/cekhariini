@@ -32,7 +32,24 @@
     "Info hari ini, langsung ketemu angkanya.": ["Today's info, numbers right away.","La info de hoy, cifras al instante.","As informações de hoje, números na hora.","Infos von heute, Zahlen sofort.","Les infos du jour, les chiffres tout de suite.","معلومات اليوم، الأرقام مباشرة.","आज की जानकारी, आँकड़े तुरंत।","今日の情報、数字をすぐに。","오늘의 정보, 숫자를 바로 확인.","今日信息，数字一目了然。","Информация на сегодня, цифры сразу."],
     "Tentang": ["About","Acerca de","Sobre","Über uns","À propos","حول","हमारे बारे में","会社概要","소개","关于我们","О нас"],
     "Gaji & THR": ["Salary & Bonus","Salario y bono","Salário e bônus","Gehalt & Bonus","Salaire et prime","الراتب والمكافأة","वेतन और बोनस","給与とボーナス","급여와 보너스","工资与奖金","Зарплата и премия"],
-    "Cek Bansos": ["Check Social Aid","Consultar ayuda social","Consultar auxílio social","Sozialhilfe prüfen","Vérifier l'aide sociale","فحص المساعدات","सामाजिक सहायता जाँच","社会支援を確認","복지 지원 확인","查询社会援助","Проверить соцпомощь"]
+    "Cek Bansos": ["Check Social Aid","Consultar ayuda social","Consultar auxílio social","Sozialhilfe prüfen","Vérifier l'aide sociale","فحص المساعدات","सामाजिक सहायता जाँच","社会支援を確認","복지 지원 확인","查询社会援助","Проверить соцпомощь"],
+    "Pakai sekarang": ["Use now","Usar ahora","Usar agora","Jetzt nutzen","Utiliser","استخدم الآن","अभी इस्तेमाल करें","今すぐ使う","지금 사용","立即使用","Использовать"],
+    "Unduh": ["Download","Descargar","Baixar","Herunterladen","Télécharger","تنزيل","डाउनलोड","ダウンロード","다운로드","下载","Скачать"],
+    "Gratis": ["Free","Gratis","Grátis","Kostenlos","Gratuit","مجاني","मुफ़्त","無料","무료","免费","Бесплатно"],
+    "Kembali": ["Back","Volver","Voltar","Zurück","Retour","رجوع","वापस","戻る","뒤로","返回","Назад"],
+    "Mulai": ["Start","Empezar","Começar","Starten","Commencer","ابدأ","शुरू करें","開始","시작","开始","Начать"],
+    "Hasil": ["Result","Resultado","Resultado","Ergebnis","Résultat","النتيجة","परिणाम","結果","결과","结果","Результат"],
+    "Cara menggunakan": ["How to use","Cómo usar","Como usar","Anleitung","Mode d'emploi","طريقة الاستخدام","कैसे इस्तेमाल करें","使い方","사용 방법","使用方法","Как пользоваться"],
+    "Pilih berkas": ["Choose file","Elegir archivo","Escolher arquivo","Datei wählen","Choisir un fichier","اختر ملفًا","फ़ाइल चुनें","ファイルを選択","파일 선택","选择文件","Выбрать файл"],
+    "Kirim": ["Send","Enviar","Enviar","Senden","Envoyer","إرسال","भेजें","送信","보내기","发送","Отправить"],
+    "Lihat semua": ["See all","Ver todo","Ver tudo","Alle ansehen","Tout voir","عرض الكل","सभी देखें","すべて見る","모두 보기","查看全部","Смотреть все"],
+    "Sudah rilis": ["Released","Publicado","Lançado","Veröffentlicht","Publié","تم الإصدار","जारी हो गया","リリース済み","출시됨","已发布","Выпущено"],
+    "Segera hadir": ["Coming soon","Próximamente","Em breve","Demnächst","Bientôt","قريبًا","जल्द आ रहा है","近日公開","곧 출시","即将推出","Скоро"],
+    "Alat harian gratis": ["Free daily tools","Herramientas diarias gratis","Ferramentas diárias grátis","Kostenlose Alltagstools","Outils quotidiens gratuits","أدوات يومية مجانية","मुफ़्त दैनिक टूल","無料の日常ツール","무료 일상 도구","免费日常工具","Бесплатные повседневные инструменты"],
+    "Semua alat dalam satu tempat": ["All tools in one place","Todas las herramientas en un lugar","Todas as ferramentas em um lugar","Alle Tools an einem Ort","Tous les outils au même endroit","كل الأدوات في مكان واحد","सभी टूल एक जगह","すべてのツールをひとつに","모든 도구를 한곳에","所有工具一站式","Все инструменты в одном месте"],
+    "Kenapa alat lokal lebih aman dan cepat?": ["Why are local tools safer and faster?","¿Por qué las herramientas locales son más seguras y rápidas?","Por que ferramentas locais são mais seguras e rápidas?","Warum sind lokale Tools sicherer und schneller?","Pourquoi les outils locaux sont-ils plus sûrs et rapides ?","لماذا الأدوات المحلية أكثر أمانًا وسرعة؟","लोकल टूल ज़्यादा सुरक्षित और तेज़ क्यों हैं?","ローカルツールが安全で速い理由","로컬 도구가 더 안전하고 빠른 이유","为什么本地工具更安全更快？","Почему локальные инструменты безопаснее и быстрее?"],
+    "Cari angka hari ini tanpa muter-muter": ["Find today's numbers without the runaround","Encuentra las cifras de hoy sin vueltas","Encontre os números de hoje sem rodeios","Heutige Zahlen ohne Umwege finden","Trouvez les chiffres du jour sans détour","ابحث عن أرقام اليوم دون تعقيد","आज के आँकड़े बिना घुमाव के पाएं","今日の数字をすぐ見つける","오늘의 숫자를 바로 찾기","直接找到今日数字","Найти сегодняшние цифры без лишнего"],
+    "Alat gratis pendamping": ["Companion free tools","Herramientas gratis complementarias","Ferramentas grátis complementares","Kostenlose Begleittools","Outils gratuits complémentaires","أدوات مجانية مساعدة","साथी मुफ़्त टूल","無料の補助ツール","무료 보조 도구","免费辅助工具","Бесплатные вспомогательные инструменты"]
   };
   function pilihBahasa() {
     var q = new URLSearchParams(location.search).get("lang");
