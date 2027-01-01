@@ -1,10 +1,54 @@
 {
- "diperbarui": "2026-12-31T14:47:24+07:00",
+ "diperbarui": "2027-01-01T14:58:09+07:00",
  "sumber": "Jobicy",
  "sumber_url": "https://jobicy.com",
  "atribusi": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That’s all! You might be building something amazing, we wish you the best of luck!",
- "jumlah": 25,
+ "jumlah": 26,
  "lowongan": [
+  {
+   "judul": "Commercial Account Manager",
+   "perusahaan": "Motive",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Director",
+   "industri": "Sales",
+   "tanggal": "2027-01-01",
+   "url": "https://jobicy.com/jobs/174097-commercial-account-manager",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Senior HR Generalist - APAC",
+   "perusahaan": "Canonical",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Senior",
+   "industri": "HR & Recruiting",
+   "tanggal": "2026-12-31",
+   "url": "https://jobicy.com/jobs/173885-senior-hr-generalist-apac",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Construction Schedule Analyst",
+   "perusahaan": "Doxel",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Director",
+   "industri": "Project & Program Management",
+   "tanggal": "2026-12-31",
+   "url": "https://jobicy.com/jobs/173798-construction-schedule-analyst",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Customer Success - Team Manager",
+   "perusahaan": "Canonical",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Senior",
+   "industri": "Customer Support & Success",
+   "tanggal": "2026-12-31",
+   "url": "https://jobicy.com/jobs/173759-customer-success-team-manager-2",
+   "sumber": "Jobicy"
+  },
   {
    "judul": "Software Engineer- Agentic AI & Integrations",
    "perusahaan": "WIN Home Inspection",
@@ -245,39 +289,6 @@
    "industri": "Business Development",
    "tanggal": "2026-12-25",
    "url": "https://jobicy.com/jobs/171502-business-development-representative-32",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Embedded Devices Software Solution Sales Manager (APAC)",
-   "perusahaan": "Canonical",
-   "geo": "APAC",
-   "tipe": "Full-Time",
-   "level": "Senior",
-   "industri": "Sales",
-   "tanggal": "2026-12-24",
-   "url": "https://jobicy.com/jobs/171271-embedded-devices-software-solution-sales-manager-apac-2",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "C++/Rust Graphics and Windowing System Software Engineer - Mir",
-   "perusahaan": "Canonical",
-   "geo": "APAC,  EMEA",
-   "tipe": "Full-Time",
-   "level": "Any",
-   "industri": "Software Engineering",
-   "tanggal": "2026-12-24",
-   "url": "https://jobicy.com/jobs/171269-c-rust-graphics-and-windowing-system-software-engineer-mir-2",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Support Engineer (APAC)",
-   "perusahaan": "Supabase",
-   "geo": "APAC",
-   "tipe": "Full-Time",
-   "level": "Any",
-   "industri": "Technical Support",
-   "tanggal": "2026-12-24",
-   "url": "https://jobicy.com/jobs/171231-support-engineer-apac-2",
    "sumber": "Jobicy"
   }
  ]
