@@ -105,6 +105,11 @@ document.addEventListener("DOMContentLoaded",()=>{
    saat halaman baru dibuka. Banner Adcash (zone 12596150) terpasang
    langsung di slot Sponsor tiap halaman isi. Tanpa popunder/autotag. */
 function muatAdcashInPagePush(){
+  /* DIMATIKAN 2027-01-02: in-page push Adcash 12596158 + Monetag 12562377
+     (tag head dicabut semua halaman) menayangkan iklan judi peringatan
+     palsu di AlatGratis. Mati sampai blokir kategori judi/pinjol/crypto/
+     dating terbukti di dashboard. Banner Adcash/Adsterra tetap jalan. */
+  return;
   const jalan = () => {
     if(window.aclib) aclib.runInPagePush({zoneId: '12596158', refreshRate: 30, maxAds: 2});
   };
@@ -158,7 +163,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
 });
 
-/* Monetag in-page push 12562377: tag head di semua halaman. Vignette 12562373 dicabut 2026-12-28, popup tengah menyesatkan. Injeksi tertunda app.js dihapus supaya tidak dobel. */
+/* Monetag in-page push 12562377 DICABUT 2027-01-02 (iklan judi peringatan palsu), tag head dihapus semua halaman. Vignette 12562373 sudah dicabut 2026-12-28. Pasang lagi hanya sesudah blokir kategori terbukti di dashboard. */
 
 
 /* Slot kosong jangan jadi kotak raksasa: cek isi nyata berkala, collapse
