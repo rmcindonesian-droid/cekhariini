@@ -203,7 +203,7 @@ def sinkron_html(data: dict) -> list[str]:
          f'{rp(kurs["usd_idr"])} per dolar AS pada {tgl_id(kurs["tanggal"])}'),
         (r'(Buyback Logam Mulia terakhir )Rp[\d.]+( per gram pada )\d{1,2} \w+ \d{4}',
          r"\g<1>" + rp(emas["buyback_per_gram"]) + r"\g<2>" + tgl_id(emas["tanggal"])),
-        (r'(Logam Mulia terakhir )Rp[\d.]+( per gram pada )\d{1,2} \w+ \d{4}',
+        (r'(?<!Buyback )(Logam Mulia terakhir )Rp[\d.]+( per gram pada )\d{1,2} \w+ \d{4}',
          r"\g<1>" + rp(emas["per_gram"]) + r"\g<2>" + tgl_id(emas["tanggal"])),
     ]
 
@@ -225,6 +225,16 @@ def sinkron_html(data: dict) -> list[str]:
         baru = isi
         for pola, pengganti in ganti:
             baru = re.sub(pola, pengganti, baru)
+        def konv_usd(m):
+            return '<tbody data-konversi-usd>' + "".join(
+                f'<tr><td>{n} dolar AS</td><td class="kanan">{rp(n * kurs["usd_idr"])}</td></tr>'
+                for n in (1, 5, 10, 50, 100, 500, 1000)) + "</tbody>"
+        def konv_idr(m):
+            return '<tbody data-konversi-idr>' + "".join(
+                f'<tr><td>{rp(n)}</td><td class="kanan">{n / kurs["usd_idr"]:,.2f} dolar AS</td></tr>'
+                for n in (100000, 500000, 1000000, 5000000)) + "</tbody>"
+        baru = re.sub(r'<tbody data-konversi-usd>.*?</tbody>', konv_usd, baru, flags=re.S)
+        baru = re.sub(r'<tbody data-konversi-idr>.*?</tbody>', konv_idr, baru, flags=re.S)
         if emas.get("pecahan"):
             baru = re.sub(r'<tbody data-pecahan="(\d+)">.*?</tbody>',
                           tabel, baru, flags=re.S)

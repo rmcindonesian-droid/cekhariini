@@ -81,8 +81,8 @@ function hitungMundurLibur(){
     const t=new Date(y,m-1,d);
     if(t>=kini){
       const hari=Math.round((t-kini)/86400000);
-      el.innerHTML="<strong>"+nama+"</strong> — "+tglID(iso)+
-        (hari===0?" (hari ini)":hari===1?" (besok)":" ("+hari+" hari lagi)");
+      const tglLokal=t.toLocaleDateString(document.documentElement.lang||"id",{day:"numeric",month:"long",year:"numeric"});
+      el.innerHTML="<strong>"+nama+"</strong> — "+tglLokal+" <span>"+(hari===0?"(hari ini)":hari===1?"(besok)":"("+hari+" hari lagi)")+"</span>";
       return;
     }
   }
