@@ -1,10 +1,76 @@
 {
- "diperbarui": "2027-01-01T14:58:09+07:00",
+ "diperbarui": "2027-01-02T14:37:37+07:00",
  "sumber": "Jobicy",
  "sumber_url": "https://jobicy.com",
  "atribusi": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That’s all! You might be building something amazing, we wish you the best of luck!",
- "jumlah": 26,
+ "jumlah": 29,
  "lowongan": [
+  {
+   "judul": "Senior Pre-Sales Solutions Engineer (Singapore)",
+   "perusahaan": "Deepgram",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Director",
+   "industri": "Sales",
+   "tanggal": "2027-01-02",
+   "url": "https://jobicy.com/jobs/174497-senior-pre-sales-solutions-engineer-singapore",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Channel Sales Manager - SEA",
+   "perusahaan": "CloudSEK",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Director",
+   "industri": "Sales",
+   "tanggal": "2027-01-02",
+   "url": "https://jobicy.com/jobs/174481-channel-sales-manager-sea",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Sr. Security Operations Manager",
+   "perusahaan": "Carrot",
+   "geo": "Anywhere",
+   "tipe": "Full-Time",
+   "level": "Director",
+   "industri": "Cybersecurity",
+   "tanggal": "2027-01-02",
+   "url": "https://jobicy.com/jobs/174452-sr-security-operations-manager-2",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Product Design Lead",
+   "perusahaan": "Carrot",
+   "geo": "Anywhere",
+   "tipe": "Full-Time",
+   "level": "Senior",
+   "industri": "Web, UI & UX Design",
+   "tanggal": "2027-01-02",
+   "url": "https://jobicy.com/jobs/174448-product-design-lead-2",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "AWS Data Engineer (Senior) (Freelancer)",
+   "perusahaan": "Mactores",
+   "geo": "APAC",
+   "tipe": "Contract",
+   "level": "Senior",
+   "industri": "Data Science & Analytics",
+   "tanggal": "2027-01-01",
+   "url": "https://jobicy.com/jobs/174440-aws-data-engineer-senior-freelancer",
+   "sumber": "Jobicy"
+  },
+  {
+   "judul": "Supply Chain Manager",
+   "perusahaan": "Nebius",
+   "geo": "APAC",
+   "tipe": "Full-Time",
+   "level": "Any",
+   "industri": "Product & Operations",
+   "tanggal": "2027-01-01",
+   "url": "https://jobicy.com/jobs/174183-supply-chain-manager",
+   "sumber": "Jobicy"
+  },
   {
    "judul": "Commercial Account Manager",
    "perusahaan": "Motive",
@@ -256,39 +322,6 @@
    "industri": "Software Engineering",
    "tanggal": "2026-12-26",
    "url": "https://jobicy.com/jobs/171832-linux-software-engineer-ubuntu-for-next-gen-silicon-multiple-roles-and-seniority-levels-2",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Network Engineer",
-   "perusahaan": "Nebius",
-   "geo": "APAC",
-   "tipe": "Full-Time",
-   "level": "Senior",
-   "industri": "DevOps & Infrastructure",
-   "tanggal": "2026-12-25",
-   "url": "https://jobicy.com/jobs/171579-network-engineer-4",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "MLOps Field Engineer",
-   "perusahaan": "Canonical",
-   "geo": "APAC,  EMEA,  LATAM,  Canada,  USA",
-   "tipe": "Full-Time",
-   "level": "Any",
-   "industri": "DevOps & Infrastructure",
-   "tanggal": "2026-12-25",
-   "url": "https://jobicy.com/jobs/171516-mlops-field-engineer",
-   "sumber": "Jobicy"
-  },
-  {
-   "judul": "Business Development Representative",
-   "perusahaan": "Canonical",
-   "geo": "Anywhere",
-   "tipe": "Full-Time",
-   "level": "Director",
-   "industri": "Business Development",
-   "tanggal": "2026-12-25",
-   "url": "https://jobicy.com/jobs/171502-business-development-representative-32",
    "sumber": "Jobicy"
   }
  ]
